@@ -61,9 +61,9 @@ const secondaryNav = [
     ? [
         { href: "/docs/assets", label: "Asset Tracker", icon: Palette },
         { href: "/docs/mascot", label: "Quanta Assets", icon: Palette },
+        { href: "/docs/debug", label: "Translator Debug", icon: Bug },
       ]
     : []),
-  { href: "/docs/debug", label: "Translator Debug", icon: Bug },
   { href: "/import", label: "Import", icon: Upload },
   { href: "/export", label: "Export", icon: Download },
 ] as {

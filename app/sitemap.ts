@@ -22,7 +22,6 @@ const STATIC_ROUTES = [
   "/docs",
   "/docs/api",
   "/docs/composer",
-  "/docs/debug",
   "/roadmap",
 ];
 

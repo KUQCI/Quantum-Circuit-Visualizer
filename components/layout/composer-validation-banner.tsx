@@ -4,6 +4,7 @@ import { AlertTriangle } from "lucide-react";
 import { useCircuitStore } from "@/store/circuit-store";
 import { useEditorUiStore } from "@/store/editor-ui-store";
 import Link from "next/link";
+import { SHOW_INTERNAL_DOCS } from "@/lib/routes";
 
 /**
  * Visible strip for placement / translator validation warnings in Build mode.
@@ -30,16 +31,20 @@ export function ComposerValidationBanner() {
           ))}
         </ul>
         <p className="mt-1 text-xs text-[var(--color-muted-foreground)]">
-          Translator details:{" "}
-          <Link
-            href="/docs/debug"
-            className="text-[var(--color-brand)] underline-offset-2 hover:underline"
-          >
-            Debug panel
-          </Link>
+          {SHOW_INTERNAL_DOCS && (
+            <>
+              Translator details:{" "}
+              <Link
+                href="/docs/debug"
+                className="text-[var(--color-brand)] underline-offset-2 hover:underline"
+              >
+                Debug panel
+              </Link>
+            </>
+          )}
           {!showVizPanels && (
             <>
-              {" · "}
+              {SHOW_INTERNAL_DOCS && " · "}
               <button
                 type="button"
                 className="text-[var(--color-brand)] underline-offset-2 hover:underline"

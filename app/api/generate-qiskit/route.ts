@@ -13,7 +13,7 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           error: "Invalid circuit JSON",
-          details: validated.error.errors.map(
+          details: validated.error.issues.map(
             (e) => `${e.path.join(".")}: ${e.message}`
           ),
         },

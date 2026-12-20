@@ -76,12 +76,9 @@ export function QuantaMascotDocsContent() {
           Chat with Quanta (Gemini)
         </h2>
         <p className="text-sm leading-relaxed text-[var(--color-muted-foreground)]">
-          Chat uses a shared Gemini key when the site is built with{" "}
-          <code className="font-mono text-xs">
-            NEXT_PUBLIC_QUANTA_GEMINI_API_KEY
-          </code>
-          ; visitors can paste their own key instead, stored only in this
-          browser and sent directly to Google. It runs on{" "}
+          Chat needs the visitor&apos;s own Gemini key, stored only in this
+          browser and sent directly to Google. No key is built into the public
+          site. It runs on{" "}
           <code className="font-mono text-xs">gemini-3.5-flash-lite</code>{" "}
           (falling back to{" "}
           <code className="font-mono text-xs">gemini-2.5-flash-lite</code> if

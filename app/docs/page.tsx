@@ -27,14 +27,14 @@ const DOCS_PAGES = [
     description:
       "Execute exported Qiskit or OpenQASM circuits on IBM Quantum simulators or hardware.",
   },
-  {
-    href: "/docs/debug",
-    title: "Translator debug",
-    description:
-      "Inspect Circuit IR, semantic validation, and the Qiskit generate/parse path.",
-  },
   ...(SHOW_INTERNAL_DOCS
     ? [
+        {
+          href: "/docs/debug",
+          title: "Translator debug",
+          description:
+            "Inspect Circuit IR, semantic validation, and the Qiskit generate/parse path.",
+        },
         {
           href: "/docs/assets",
           title: "Artist asset tracker",
