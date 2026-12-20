@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
-import { isPathActive } from "@/lib/routes";
+import { isPathActive, SHOW_INTERNAL_DOCS } from "@/lib/routes";
 import { useThemeStore } from "@/store/theme-store";
 import { useEditorUiStore } from "@/store/editor-ui-store";
 import { useQuantaBuddyStore } from "@/store/quanta-buddy-store";
@@ -57,12 +57,20 @@ const secondaryNav = [
   { href: "/classroom", label: "Classroom", icon: Users },
   { href: "/achievements", label: "Achievements", icon: Award },
   { href: "/docs/composer", label: "Docs", icon: BookOpen },
-  { href: "/docs/assets", label: "Asset Tracker", icon: Palette },
-  { href: "/docs/mascot", label: "Quanta Assets", icon: Palette },
+  ...(SHOW_INTERNAL_DOCS
+    ? [
+        { href: "/docs/assets", label: "Asset Tracker", icon: Palette },
+        { href: "/docs/mascot", label: "Quanta Assets", icon: Palette },
+      ]
+    : []),
   { href: "/docs/debug", label: "Translator Debug", icon: Bug },
   { href: "/import", label: "Import", icon: Upload },
   { href: "/export", label: "Export", icon: Download },
-] as const;
+] as {
+  href: string;
+  label: string;
+  icon: typeof Palette;
+}[];
 
 /**
  * Site-wide global navbar — identical on Home, Build, Learn, Challenges, etc.

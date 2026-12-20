@@ -1,3 +1,11 @@
+/**
+ * Internal pages (Asset Tracker, Quanta Assets) are hidden from the public site.
+ * They stay available in local dev, or when NEXT_PUBLIC_SHOW_INTERNAL_DOCS=true.
+ */
+export const SHOW_INTERNAL_DOCS =
+  process.env.NODE_ENV !== "production" ||
+  process.env.NEXT_PUBLIC_SHOW_INTERNAL_DOCS === "true";
+
 /** Normalize pathname for route checks (handles trailing slashes). */
 export function normalizePath(pathname: string): string {
   if (!pathname || pathname === "/") return "/";

@@ -78,9 +78,9 @@ const tips: Record<string, string[]> = {
     "Use the explanation after each answer to reinforce the idea.",
   ],
   "/docs": [
-    "The docs explain the composer, assets, and translation details.",
+    "The docs explain the composer and translation details.",
     "Start with Composer if you want to learn the editing model.",
-    "Asset Tracker shows which mascot resources are available.",
+    "The API reference shows how to run exported circuits on IBM Quantum.",
   ],
   "/roadmap": [
     "The roadmap shows where the visualizer is heading next.",
