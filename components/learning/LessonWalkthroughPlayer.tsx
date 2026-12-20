@@ -237,7 +237,7 @@ export function LessonWalkthroughPlayer({
       </DialogTrigger>
       <DialogContent className="max-w-3xl gap-4 p-4 sm:p-6 [&>button]:h-8 [&>button]:w-8">
         <DialogHeader className="gap-1 pr-7">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--color-brand)]">
+          <p className="text-xs font-semibold text-[var(--color-brand)]">
             Walkthrough
           </p>
           <DialogTitle className="text-xl leading-tight">
@@ -348,7 +348,7 @@ export function LessonWalkthroughPlayer({
                   ))
                 : walkthrough.scenes.map((scene, index) => (
                     <li key={`${scene.title}-${index}`} className="pl-1">
-                      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-brand)]">
+                      <p className="text-xs font-semibold text-[var(--color-brand)]">
                         {scene.title}
                       </p>
                       <p className="mt-1 text-sm [overflow-wrap:anywhere]">

@@ -51,7 +51,7 @@ export function StepExplanationCard() {
   return (
     <div className="space-y-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] p-3">
       <div>
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
+        <p className="text-[11px] font-semibold text-[var(--color-muted-foreground)]">
           Step explanation
         </p>
         <h4 className="mt-1 text-sm font-semibold text-[var(--color-foreground)]">
@@ -78,7 +78,7 @@ export function StepExplanationCard() {
 
       {explanation.gateSummaries.length > 0 && (
         <section>
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
+          <p className="mb-1 text-[11px] font-semibold text-[var(--color-muted-foreground)]">
             Gates in this step
           </p>
           <div className="space-y-1">
@@ -105,7 +105,7 @@ export function StepExplanationCard() {
       )}
 
       <section>
-        <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
+        <p className="mb-1 text-[11px] font-semibold text-[var(--color-muted-foreground)]">
           Computed
         </p>
         <ul className="space-y-1 text-[11px] text-[var(--color-muted-foreground)]">

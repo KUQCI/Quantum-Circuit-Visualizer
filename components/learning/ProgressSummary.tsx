@@ -65,7 +65,7 @@ export function ProgressSummary({ compact = false }: { compact?: boolean }) {
             aria-label={`Progress to level ${xpInfo.nextLevel}`}
           >
             <div
-              className="academy-progress-fill h-full rounded-full transition-all"
+              className="academy-progress-fill h-full rounded-full transition-colors"
               style={{ width: `${Math.min(100, xpInfo.progress * 100)}%` }}
             />
           </div>
@@ -88,7 +88,7 @@ function StatCard({
 }) {
   return (
     <div className="academy-stat rounded-xl border border-[var(--color-border)] p-3">
-      <div className="mb-1 flex items-center gap-1.5 text-[10px] uppercase tracking-wider text-[var(--color-muted-foreground)]">
+      <div className="mb-1 flex items-center gap-1.5 text-[11px] text-[var(--color-muted-foreground)]">
         <Icon className="h-3 w-3" />
         {label}
       </div>

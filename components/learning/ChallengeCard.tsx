@@ -28,7 +28,7 @@ export function ChallengeCard({
   return (
     <div
       className={cn(
-        "academy-card flex h-full flex-col rounded-xl border p-4 transition-all",
+        "academy-card flex h-full flex-col rounded-xl border p-4 transition-colors",
         unlocked
           ? "border-[var(--color-border)] hover:border-[var(--color-brand-border)]"
           : "border-[var(--color-border)] bg-[var(--color-muted)]/30 opacity-90",

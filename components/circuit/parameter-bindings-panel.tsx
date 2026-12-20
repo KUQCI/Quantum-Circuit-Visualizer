@@ -65,7 +65,7 @@ export function ParameterBindingsPanel() {
 
   return (
     <section className="space-y-2">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
+      <p className="text-[11px] font-semibold text-[var(--color-muted-foreground)]">
         Parameters
       </p>
       <div className="space-y-2">

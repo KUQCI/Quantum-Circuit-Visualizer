@@ -170,7 +170,7 @@ export function GateLibrary({
           {lessonScoped && !showAllGates && (
             <div className="mb-3">
               <div className="mb-1.5 flex items-center justify-between gap-2 px-1">
-                <p className="text-[10px] font-medium uppercase tracking-wider text-[var(--color-muted-foreground)]">
+                <p className="text-[11px] font-medium text-[var(--color-muted-foreground)]">
                   For this lesson
                 </p>
                 <button
@@ -218,7 +218,7 @@ export function GateLibrary({
                 if (gates.length === 0) return null;
                 return (
                   <div key={category.id} className="mb-3">
-                    <p className="mb-1.5 px-1 text-[10px] font-medium uppercase tracking-wider text-[var(--color-muted-foreground)]">
+                    <p className="mb-1.5 px-1 text-[11px] font-medium text-[var(--color-muted-foreground)]">
                       {category.label}
                     </p>
                     <div className="space-y-0.5">
@@ -252,7 +252,7 @@ export function GateLibrary({
                 return (
                   <div key={category?.id ?? "filtered"} className="mb-3 last:mb-0">
                     {category && (
-                      <p className="mb-1.5 px-1 text-[10px] font-medium uppercase tracking-wider text-[var(--color-muted-foreground)]">
+                      <p className="mb-1.5 px-1 text-[11px] font-medium text-[var(--color-muted-foreground)]">
                         {category.label}
                       </p>
                     )}
