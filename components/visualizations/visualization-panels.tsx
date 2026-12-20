@@ -15,7 +15,7 @@ import { useElementSize } from "@/lib/use-element-size";
 import { useEditorUiStore } from "@/store/editor-ui-store";
 import { useExecutionStore } from "@/store/execution-store";
 import { ProbabilityChart } from "./probability-chart";
-import { QSphere, sphereLabel } from "./q-sphere";
+import { BlochSpheres, sphereLabel } from "./bloch-spheres";
 import { StatevectorChart } from "./statevector-chart";
 import { MeasurementHistogram } from "./measurement-histogram";
 import {
@@ -89,10 +89,9 @@ function PanelBody({
     case "qsphere":
       return (
         <div className="min-h-[132px] flex-1">
-          <QSphere
-            points={result.qSpherePoints}
+          <BlochSpheres
+            vectors={result.blochVectors}
             numQubits={result.numQubits}
-            blochVector={result.blochVector}
             error={result.error}
           />
         </div>

@@ -23,12 +23,20 @@ export interface QSpherePoint {
   amplitude: number;
 }
 
+export interface BlochVector {
+  x: number;
+  y: number;
+  z: number;
+}
+
 export interface QuantumStateResult {
   numQubits: number;
   amplitudes: Complex[];
   probabilities: ProbabilityEntry[];
   qSpherePoints: QSpherePoint[];
-  blochVector: { x: number; y: number; z: number } | null;
+  blochVector: BlochVector | null;
+  /** Reduced Bloch vector per qubit (index = qubit). Length < 1 means entangled. */
+  blochVectors: BlochVector[];
   error: string | null;
 }
 
@@ -517,6 +525,34 @@ function computeBlochVector(state: Complex[]): { x: number; y: number; z: number
   };
 }
 
+/**
+ * Bloch vector of one qubit's reduced state. Qubit 0 is the most significant
+ * bit of the basis index, matching applyGate. Entangled qubits get a vector
+ * shorter than 1; a maximally entangled qubit gets the zero vector.
+ */
+export function computeQubitBlochVector(
+  state: Complex[],
+  numQubits: number,
+  qubit: number
+): BlochVector {
+  const mask = 1 << (numQubits - 1 - qubit);
+  let p0 = 0;
+  let p1 = 0;
+  let re = 0;
+  let im = 0;
+  for (let i = 0; i < state.length; i++) {
+    if (i & mask) {
+      p1 += cAbs2(state[i]);
+    } else {
+      p0 += cAbs2(state[i]);
+      const c = cMul(cConj(state[i]), state[i | mask]);
+      re += c.re;
+      im += c.im;
+    }
+  }
+  return { x: 2 * re, y: 2 * im, z: p0 - p1 };
+}
+
 /** Remove global phase relative to the largest amplitude (Qiskit q-sphere convention). */
 function removeGlobalPhase(state: Complex[]): Complex[] {
   let maxIdx = 0;
@@ -705,6 +741,7 @@ export function simulateCircuit(circuit: Circuit): QuantumStateResult {
       probabilities: [],
       qSpherePoints: [],
       blochVector: null,
+      blochVectors: [],
       error: err instanceof Error ? err.message : "Simulation failed",
     };
   }
@@ -721,6 +758,7 @@ function simulateCircuitInternal(circuit: Circuit): QuantumStateResult {
       probabilities: [],
       qSpherePoints: [],
       blochVector: null,
+      blochVectors: [],
       error: "Circuit has no qubits",
     };
   }
@@ -732,6 +770,7 @@ function simulateCircuitInternal(circuit: Circuit): QuantumStateResult {
       probabilities: [],
       qSpherePoints: [],
       blochVector: null,
+      blochVectors: [],
       error: `Simulation limited to ${MAX_QUBITS} qubits for browser performance`,
     };
   }
@@ -753,6 +792,7 @@ function simulateCircuitInternal(circuit: Circuit): QuantumStateResult {
       probabilities: [],
       qSpherePoints: [],
       blochVector: null,
+      blochVectors: [],
       error: `Unbound parameter ${symbols.join(", ")} — bind a value before simulating`,
     };
   }
@@ -774,6 +814,7 @@ function simulateCircuitInternal(circuit: Circuit): QuantumStateResult {
         probabilities: [],
         qSpherePoints: [],
         blochVector: null,
+        blochVectors: [],
         error: `Unsupported gate for simulation: ${op.type}`,
       };
     }
@@ -818,6 +859,9 @@ function simulateCircuitInternal(circuit: Circuit): QuantumStateResult {
     probabilities,
     qSpherePoints,
     blochVector: numQubits === 1 ? computeBlochVector(state) : null,
+    blochVectors: Array.from({ length: numQubits }, (_, q) =>
+      computeQubitBlochVector(state, numQubits, q)
+    ),
     error: null,
   };
 }

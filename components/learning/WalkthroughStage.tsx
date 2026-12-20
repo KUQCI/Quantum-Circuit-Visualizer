@@ -2,7 +2,7 @@
 
 import { LessonCircuitSvg } from "@/components/learning/LessonCircuitPreview";
 import { ProbabilityChart } from "@/components/visualizations/probability-chart";
-import { QSphere, sphereLabel } from "@/components/visualizations/q-sphere";
+import { BlochSpheres, sphereLabel } from "@/components/visualizations/bloch-spheres";
 import { QuantaImage } from "@/components/mascot/QuantaImage";
 import { LESSONS } from "@/lib/learning/lessons";
 import { MODULE_LABELS, type ModuleId } from "@/lib/learning/progress";
@@ -95,9 +95,8 @@ export function WalkthroughStage({
                     aria-label={sphereLabel(snapshot.after.numQubits)}
                     className="min-h-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)] p-3"
                   >
-                    <QSphere
-                      points={snapshot.after.qSpherePoints}
-                      blochVector={snapshot.after.blochVector}
+                    <BlochSpheres
+                      vectors={snapshot.after.blochVectors}
                       numQubits={snapshot.after.numQubits}
                       error={snapshot.after.error}
                       showHint={false}
@@ -189,9 +188,8 @@ export function WalkthroughStage({
             aria-label={sphereLabel(snapshot.after.numQubits)}
             className="h-[220px] min-w-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] p-2"
           >
-            <QSphere
-              points={snapshot.after.qSpherePoints}
-              blochVector={snapshot.after.blochVector}
+            <BlochSpheres
+              vectors={snapshot.after.blochVectors}
               numQubits={snapshot.after.numQubits}
               error={snapshot.after.error}
             />
