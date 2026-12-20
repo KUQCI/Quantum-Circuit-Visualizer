@@ -78,9 +78,18 @@ export function GateLibrary({
     return paletteGates.filter((g) => types.has(g.type) && allowed.has(g.type));
   }, [allowedTypes, filtered, lessonScoped, paletteGates]);
 
+  const SHORT_CATEGORY_LABELS: Record<string, string> = {
+    single: "1-qubit",
+    two: "2-qubit",
+    three: "3-qubit",
+    measurement: "Measure",
+  };
   const categoryTabs = [
     { id: "all", label: "All" },
-    ...GATE_CATEGORIES.filter((c) => c.id !== "modifier"),
+    ...GATE_CATEGORIES.filter((c) => c.id !== "modifier").map((c) => ({
+      id: c.id,
+      label: SHORT_CATEGORY_LABELS[c.id] ?? c.label,
+    })),
   ];
   const gridClassName = cn(
     "grid gap-1.5 justify-start",
@@ -152,7 +161,7 @@ export function GateLibrary({
                   role="tab"
                   aria-selected={categoryFilter === tab.id}
                   className={cn(
-                    "shrink-0 rounded px-2 py-0.5 text-[10px] font-medium transition-colors",
+                    "shrink-0 rounded px-2 py-0.5 text-xs font-medium transition-colors",
                     categoryFilter === tab.id
                       ? "bg-[var(--color-brand-subtle)] text-[var(--color-brand)]"
                       : "text-[var(--color-muted-foreground)] hover:bg-[var(--color-secondary)]"
@@ -170,19 +179,19 @@ export function GateLibrary({
           {lessonScoped && !showAllGates && (
             <div className="mb-3">
               <div className="mb-1.5 flex items-center justify-between gap-2 px-1">
-                <p className="text-[10px] font-medium uppercase tracking-wider text-[var(--color-muted-foreground)]">
+                <p className="text-xs font-medium uppercase tracking-wider text-[var(--color-muted-foreground)]">
                   For this lesson
                 </p>
                 <button
                   type="button"
-                  className="text-[10px] text-[var(--color-brand)] hover:underline"
+                  className="text-xs text-[var(--color-brand)] hover:underline"
                   onClick={() => setShowAllGates(true)}
                 >
                   Show all gates
                 </button>
               </div>
               {lessonPalette.length === 0 ? (
-                <p className="px-2 py-4 text-center text-[11px] text-[var(--color-muted-foreground)]">
+                <p className="px-2 py-4 text-center text-xs text-[var(--color-muted-foreground)]">
                   No gates match your search.
                 </p>
               ) : (
@@ -205,7 +214,7 @@ export function GateLibrary({
           {lessonScoped && showAllGates && (
             <button
               type="button"
-              className="mb-2 px-1 text-[10px] text-[var(--color-brand)] hover:underline"
+              className="mb-2 px-1 text-xs text-[var(--color-brand)] hover:underline"
               onClick={() => setShowAllGates(false)}
             >
               Show lesson gates
@@ -218,7 +227,7 @@ export function GateLibrary({
                 if (gates.length === 0) return null;
                 return (
                   <div key={category.id} className="mb-3">
-                    <p className="mb-1.5 px-1 text-[10px] font-medium uppercase tracking-wider text-[var(--color-muted-foreground)]">
+                    <p className="mb-1.5 px-1 text-xs font-medium uppercase tracking-wider text-[var(--color-muted-foreground)]">
                       {category.label}
                     </p>
                     <div className="space-y-0.5">
@@ -237,7 +246,7 @@ export function GateLibrary({
                 );
               })
             ) : filteredPalette.length === 0 ? (
-              <p className="px-2 py-4 text-center text-[11px] text-[var(--color-muted-foreground)]">
+              <p className="px-2 py-4 text-center text-xs text-[var(--color-muted-foreground)]">
                 No gates match your search.
               </p>
             ) : (
@@ -252,7 +261,7 @@ export function GateLibrary({
                 return (
                   <div key={category?.id ?? "filtered"} className="mb-3 last:mb-0">
                     {category && (
-                      <p className="mb-1.5 px-1 text-[10px] font-medium uppercase tracking-wider text-[var(--color-muted-foreground)]">
+                      <p className="mb-1.5 px-1 text-xs font-medium uppercase tracking-wider text-[var(--color-muted-foreground)]">
                         {category.label}
                       </p>
                     )}

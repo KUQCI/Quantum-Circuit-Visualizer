@@ -278,7 +278,7 @@ export const useEditorUiStore = create<EditorUiState>()(
         vizPanels: state.vizPanels,
         walkthroughBackup: state.walkthroughBackup,
       }),
-      version: 4,
+      version: 5,
       migrate: (persistedState) => ({
         ...(persistedState as Partial<EditorUiState>),
         tourCompleted: asBoolean(

@@ -65,7 +65,7 @@ export function ParameterBindingsPanel() {
 
   return (
     <section className="space-y-2">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
+      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
         Parameters
       </p>
       <div className="space-y-2">
@@ -115,7 +115,7 @@ export function ParameterBindingsPanel() {
                     !bound && "opacity-50"
                   )}
                 />
-                <span className="w-10 text-right font-mono text-[10px] text-[var(--color-muted-foreground)]">
+                <span className="w-10 text-right font-mono text-xs text-[var(--color-muted-foreground)]">
                   {bound ? formatParam(value) : "—"}
                 </span>
                 {bound && (
@@ -150,14 +150,14 @@ export function ParameterBindingsPanel() {
                   }
                 }}
                 onBlur={() => commit(symbol)}
-                className="h-7 w-full rounded border border-[var(--color-border)] bg-[var(--color-background)] px-2 font-mono text-[11px] text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
+                className="h-7 w-full rounded border border-[var(--color-border)] bg-[var(--color-background)] px-2 font-mono text-xs text-[var(--color-foreground)] placeholder:text-[var(--color-muted-foreground)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-brand)]"
               />
             </div>
           );
         })}
       </div>
       {unbound && (
-        <p className="text-[10px] text-[var(--color-muted-foreground)]">
+        <p className="text-xs text-[var(--color-muted-foreground)]">
           Unbound parameters pause simulation.
         </p>
       )}

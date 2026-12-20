@@ -18,7 +18,7 @@ export function ComposerStatusBar() {
 
   return (
     <div
-      className="composer-status-bar flex h-7 shrink-0 items-center gap-3 border-t border-[var(--color-border)] bg-[var(--color-toolbar)] px-2 text-[10px] sm:px-3"
+      className="composer-status-bar flex h-8 shrink-0 items-center gap-3 border-t border-[var(--color-border)] bg-[var(--color-toolbar)] px-2 text-xs sm:px-3"
       role="status"
       aria-live="polite"
     >

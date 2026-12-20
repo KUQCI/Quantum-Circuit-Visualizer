@@ -11,6 +11,15 @@ import { useEditorUiStore } from "@/store/editor-ui-store";
 import { CODE_LANGUAGES, type CodeLanguageId } from "@/lib/code-adapters";
 import { cn } from "@/lib/utils";
 import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+/** Languages shown as tabs; the rest live under a "More" menu. */
+const PRIMARY_LANGUAGE_IDS: string[] = ["qiskit", "openqasm", "cirq"];
+import {
   AlertCircle,
   AlertTriangle,
   CheckCircle2,
@@ -82,12 +91,14 @@ export function MultiLanguageCodePanel({
           <SyncBadge status={syncStatus} error={parseError} />
         </div>
         <div className="flex flex-wrap gap-1">
-          {CODE_LANGUAGES.map((lang) => (
+          {CODE_LANGUAGES.filter((lang) =>
+            PRIMARY_LANGUAGE_IDS.includes(lang.id)
+          ).map((lang) => (
             <button
               key={lang.id}
               type="button"
               className={cn(
-                "segment-btn px-2 py-0.5 text-[10px]",
+                "segment-btn px-2 py-0.5 text-xs",
                 codePanelLanguage === lang.id && "segment-btn-active"
               )}
               onClick={() => setCodePanelLanguage(lang.id as CodeLanguageId)}
@@ -97,8 +108,40 @@ export function MultiLanguageCodePanel({
               {lang.label}
             </button>
           ))}
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <button
+                type="button"
+                className={cn(
+                  "segment-btn px-2 py-0.5 text-xs",
+                  !PRIMARY_LANGUAGE_IDS.includes(codePanelLanguage) &&
+                    "segment-btn-active"
+                )}
+                aria-label="More languages"
+              >
+                {PRIMARY_LANGUAGE_IDS.includes(codePanelLanguage)
+                  ? "More ▾"
+                  : `${adapter.label} ▾`}
+              </button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start">
+              {CODE_LANGUAGES.filter(
+                (lang) => !PRIMARY_LANGUAGE_IDS.includes(lang.id)
+              ).map((lang) => (
+                <DropdownMenuItem
+                  key={lang.id}
+                  className="text-xs"
+                  onSelect={() =>
+                    setCodePanelLanguage(lang.id as CodeLanguageId)
+                  }
+                >
+                  {lang.label}
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
-        <p className="mt-1.5 min-w-0 truncate px-1 text-[10px] text-[var(--color-muted-foreground)]">
+        <p className="mt-1.5 min-w-0 truncate px-1 text-xs text-[var(--color-muted-foreground)]">
           {adapter.description}
           {!adapter.bidirectional && " · Export only"}
         </p>
@@ -134,7 +177,7 @@ export function MultiLanguageCodePanel({
               <Button
                 variant="outline"
                 size="sm"
-                className="h-6 border-[var(--color-warning)]/50 px-2 text-[10px] text-[var(--color-warning)]"
+                className="h-6 border-[var(--color-warning)]/50 px-2 text-xs text-[var(--color-warning)]"
                 onClick={applyPending}
               >
                 Apply anyway ({ignoredWarningCount} line
@@ -143,7 +186,7 @@ export function MultiLanguageCodePanel({
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-6 px-2 text-[10px] text-[var(--color-warning)]"
+                className="h-6 px-2 text-xs text-[var(--color-warning)]"
                 onClick={discardPending}
               >
                 Revert to circuit
@@ -205,7 +248,7 @@ export function MultiLanguageCodePanel({
             href={adapter.docsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="ml-auto flex min-w-0 max-w-full items-center gap-1 truncate text-[10px] text-[var(--color-brand)] hover:underline"
+            className="ml-auto flex min-w-0 max-w-full items-center gap-1 truncate text-xs text-[var(--color-brand)] hover:underline"
           >
             <span className="truncate">API docs</span>
             <ExternalLink className="h-3 w-3" />
@@ -238,7 +281,7 @@ function SyncBadge({
 }) {
   if (status === "editing") {
     return (
-      <span className="flex items-center gap-1 text-[10px] text-[var(--color-muted-foreground)]">
+      <span className="flex items-center gap-1 text-xs text-[var(--color-muted-foreground)]">
         <Loader2 className="h-3 w-3 animate-spin" />
         <span>Parsing…</span>
       </span>
@@ -246,7 +289,7 @@ function SyncBadge({
   }
   if (status === "error" || error) {
     return (
-      <span className="flex items-center gap-1 text-[10px] text-[var(--color-destructive)]">
+      <span className="flex items-center gap-1 text-xs text-[var(--color-destructive)]">
         <AlertCircle className="h-3 w-3" />
         <span>Error</span>
       </span>
@@ -254,7 +297,7 @@ function SyncBadge({
   }
   if (status === "blocked") {
     return (
-      <span className="flex items-center gap-1 text-[10px] text-[var(--color-warning)]">
+      <span className="flex items-center gap-1 text-xs text-[var(--color-warning)]">
         <AlertTriangle className="h-3 w-3" />
         <span>Not applied</span>
       </span>
@@ -262,14 +305,14 @@ function SyncBadge({
   }
   if (status === "partial") {
     return (
-      <span className="flex items-center gap-1 text-[10px] text-[var(--color-warning)]">
+      <span className="flex items-center gap-1 text-xs text-[var(--color-warning)]">
         <AlertTriangle className="h-3 w-3" />
         <span>Export incomplete</span>
       </span>
     );
   }
   return (
-    <span className="flex items-center gap-1 text-[10px] text-[var(--color-muted-foreground)]">
+    <span className="flex items-center gap-1 text-xs text-[var(--color-muted-foreground)]">
       <CheckCircle2 className="h-3 w-3 text-[var(--color-success)]" />
       <span>Synced</span>
     </span>

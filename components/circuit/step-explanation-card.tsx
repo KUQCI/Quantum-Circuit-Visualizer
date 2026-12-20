@@ -51,7 +51,7 @@ export function StepExplanationCard() {
   return (
     <div className="space-y-3 rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] p-3">
       <div>
-        <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
+        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
           Step explanation
         </p>
         <h4 className="mt-1 text-sm font-semibold text-[var(--color-foreground)]">
@@ -60,7 +60,7 @@ export function StepExplanationCard() {
       </div>
 
       {snapshot.step === 0 && (
-        <div className="rounded border border-[var(--color-border)] p-2 text-[11px]">
+        <div className="rounded border border-[var(--color-border)] p-2 text-xs">
           <p className="font-medium text-[var(--color-foreground)]">
             Initial state |{"0".repeat(circuit.qubits.length)}⟩
           </p>
@@ -78,7 +78,7 @@ export function StepExplanationCard() {
 
       {explanation.gateSummaries.length > 0 && (
         <section>
-          <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
             Gates in this step
           </p>
           <div className="space-y-1">
@@ -87,7 +87,7 @@ export function StepExplanationCard() {
                 key={summary.opId}
                 type="button"
                 className={cn(
-                  "block w-full rounded border px-2 py-1 text-left text-[11px] text-[var(--color-muted-foreground)] hover:border-[var(--color-brand-border)] hover:bg-[var(--color-brand-subtle)]",
+                  "block w-full rounded border px-2 py-1 text-left text-xs text-[var(--color-muted-foreground)] hover:border-[var(--color-brand-border)] hover:bg-[var(--color-brand-subtle)]",
                   selectedOperationId === summary.opId
                     ? "border-[var(--color-brand)] bg-[var(--color-brand-subtle)]"
                     : "border-transparent"
@@ -105,10 +105,10 @@ export function StepExplanationCard() {
       )}
 
       <section>
-        <p className="mb-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
+        <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
           Computed
         </p>
-        <ul className="space-y-1 text-[11px] text-[var(--color-muted-foreground)]">
+        <ul className="space-y-1 text-xs text-[var(--color-muted-foreground)]">
           {explanation.computed.map((sentence) => (
             <li key={sentence}>• {sentence}</li>
           ))}
@@ -116,7 +116,7 @@ export function StepExplanationCard() {
       </section>
 
       <div className="overflow-x-auto rounded border border-[var(--color-border)]">
-        <table className="w-full text-[10px]">
+        <table className="w-full text-xs">
           <thead className="bg-[var(--color-muted)] text-left text-[var(--color-muted-foreground)]">
             <tr>
               <th className="px-2 py-1">State</th>
