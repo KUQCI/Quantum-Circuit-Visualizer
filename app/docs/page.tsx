@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SHOW_INTERNAL_DOCS } from "@/lib/routes";
 import {
   Card,
   CardDescription,
@@ -27,24 +28,28 @@ const DOCS_PAGES = [
       "Execute exported Qiskit or OpenQASM circuits on IBM Quantum simulators or hardware.",
   },
   {
-    href: "/docs/assets",
-    title: "Artist asset tracker",
-    description:
-      "Follow the internal art pipeline, placeholders, and requirements for project assets.",
-  },
-  {
     href: "/docs/debug",
     title: "Translator debug",
     description:
       "Inspect Circuit IR, semantic validation, and the Qiskit generate/parse path.",
   },
-  {
-    href: "/docs/mascot",
-    title: "Quanta mascot gallery",
-    description:
-      "Browse official Quanta images and the centralized mascot asset registry.",
-  },
-] as const;
+  ...(SHOW_INTERNAL_DOCS
+    ? [
+        {
+          href: "/docs/assets",
+          title: "Artist asset tracker",
+          description:
+            "Follow the internal art pipeline, placeholders, and requirements for project assets.",
+        },
+        {
+          href: "/docs/mascot",
+          title: "Quanta mascot gallery",
+          description:
+            "Browse official Quanta images and the centralized mascot asset registry.",
+        },
+      ]
+    : []),
+] as { href: string; title: string; description: string }[];
 
 export default function DocsIndexPage() {
   return (

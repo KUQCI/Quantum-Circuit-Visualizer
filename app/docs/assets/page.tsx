@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { SHOW_INTERNAL_DOCS } from "@/lib/routes";
 import Link from "next/link";
 import {
   ARTIST_ASSET_REQUIREMENTS,
@@ -23,7 +25,7 @@ const statusClass: Record<AssetStatus, string> = {
   done: "text-[var(--color-success)]",
 };
 
-export default function AssetTrackerPage() {
+function AssetTrackerPageContent() {
   return (
     <div className="page-container min-w-0 max-w-4xl">
       <div className="page-header mb-8 min-w-0">
@@ -152,4 +154,11 @@ export default function AssetTrackerPage() {
       </p>
     </div>
   );
+}
+
+export const metadata = { robots: { index: false, follow: false } };
+
+export default function AssetTrackerPage() {
+  if (!SHOW_INTERNAL_DOCS) notFound();
+  return <AssetTrackerPageContent />;
 }

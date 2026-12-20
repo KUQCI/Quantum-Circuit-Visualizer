@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { sphereLabel } from "@/components/visualizations/q-sphere";
 import { useCircuitStore, circuitHasContent } from "@/store/circuit-store";
 import { useEditorUiStore } from "@/store/editor-ui-store";
 import { ManageRegistersDialog } from "@/components/circuit/manage-registers-dialog";
@@ -311,7 +312,7 @@ export function ComposerToolbar() {
                 onCheckedChange={(v) => setVizPanel("qsphere", !!v)}
                 className="text-xs"
               >
-                Q-sphere
+                {sphereLabel(circuit.qubits.length)}
               </DropdownMenuCheckboxItem>
               <DropdownMenuCheckboxItem
                 checked={vizPanels.histogram}
@@ -434,7 +435,7 @@ export function ComposerToolbar() {
                       onCheckedChange={(v) => setVizPanel("qsphere", !!v)}
                       className="text-xs"
                     >
-                      Q-sphere
+                      {sphereLabel(circuit.qubits.length)}
                     </DropdownMenuCheckboxItem>
                     <DropdownMenuCheckboxItem
                       checked={vizPanels.statevector}

@@ -21,10 +21,8 @@ const STATIC_ROUTES = [
   "/challenges/sandbox",
   "/docs",
   "/docs/api",
-  "/docs/assets",
   "/docs/composer",
   "/docs/debug",
-  "/docs/mascot",
   "/roadmap",
 ];
 

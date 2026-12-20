@@ -2,7 +2,7 @@
 
 import { LessonCircuitSvg } from "@/components/learning/LessonCircuitPreview";
 import { ProbabilityChart } from "@/components/visualizations/probability-chart";
-import { QSphere } from "@/components/visualizations/q-sphere";
+import { QSphere, sphereLabel } from "@/components/visualizations/q-sphere";
 import { QuantaImage } from "@/components/mascot/QuantaImage";
 import { LESSONS } from "@/lib/learning/lessons";
 import { MODULE_LABELS, type ModuleId } from "@/lib/learning/progress";
@@ -92,7 +92,7 @@ export function WalkthroughStage({
                     />
                   </section>
                   <section
-                    aria-label="Q-sphere"
+                    aria-label={sphereLabel(snapshot.after.numQubits)}
                     className="min-h-0 rounded-xl border border-[var(--color-border)] bg-[var(--color-canvas)] p-3"
                   >
                     <QSphere
@@ -186,7 +186,7 @@ export function WalkthroughStage({
             />
           </section>
           <section
-            aria-label="Q-sphere"
+            aria-label={sphereLabel(snapshot.after.numQubits)}
             className="h-[220px] min-w-0 rounded-lg border border-[var(--color-border)] bg-[var(--color-background)] p-2"
           >
             <QSphere
