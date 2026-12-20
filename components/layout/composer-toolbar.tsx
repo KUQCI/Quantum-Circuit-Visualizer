@@ -504,18 +504,17 @@ export function ComposerToolbar() {
           <Button
             variant="outline"
             size="sm"
-            className="h-7 gap-1.5 px-2 text-xs sm:px-3"
+            className="h-8 w-8 px-0"
             onClick={handleSaveProject}
             aria-label="Save project to browser"
             title="Save project — stores this circuit in Projects (localStorage)"
           >
             <Save className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Save project</span>
           </Button>
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 gap-1.5 px-2 text-xs sm:px-3"
+            className="h-8 w-8 px-0"
             onClick={handleCopyShareLink}
             disabled={!circuitHasContent(circuit)}
             aria-label="Copy share link"
@@ -526,18 +525,16 @@ export function ComposerToolbar() {
             }
           >
             <Share2 className="h-3.5 w-3.5" />
-            <span className="hidden md:inline">Share</span>
           </Button>
           <Button
             variant="ghost"
             size="sm"
-            className="h-7 gap-1.5 px-2 text-xs sm:px-3"
+            className="h-8 w-8 px-0"
             onClick={handleDownloadFile}
             aria-label="Download circuit file"
             title="Download File — export generated code to disk"
           >
             <Download className="h-3.5 w-3.5" />
-            <span className="hidden md:inline">Download</span>
           </Button>
           <Button
             size="sm"

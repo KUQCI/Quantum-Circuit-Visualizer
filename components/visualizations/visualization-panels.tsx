@@ -160,7 +160,7 @@ function VizPanelShell({
             )}
           </button>
         )}
-        <h3 className="truncate text-xs font-semibold text-[var(--color-foreground)]">
+        <h3 className="truncate text-sm font-semibold text-[var(--color-foreground)]">
           {panelLabel(panelId, result.numQubits)}
         </h3>
       </div>
@@ -467,7 +467,7 @@ export function VisualizationPanels({
       <div ref={rootRef} className="flex h-full min-h-0 flex-col bg-[var(--color-background)]">
         <div className="flex h-7 shrink-0 items-center justify-between border-b border-[var(--color-border)] px-2">
           <div className="flex min-w-0 items-baseline gap-1.5">
-            <h3 className="truncate text-xs font-semibold text-[var(--color-foreground)]">
+            <h3 className="truncate text-sm font-semibold text-[var(--color-foreground)]">
               Multi view
             </h3>
             <span className="shrink-0 text-xs text-[var(--color-muted-foreground)]">
@@ -524,7 +524,7 @@ export function VisualizationPanels({
   return (
     <div ref={rootRef} className="flex h-full min-h-0 flex-col bg-[var(--color-background)]">
       <div className="flex h-7 shrink-0 items-center justify-between border-b border-[var(--color-border)] px-2">
-        <h3 className="truncate text-xs font-semibold text-[var(--color-foreground)]">
+        <h3 className="truncate text-sm font-semibold text-[var(--color-foreground)]">
           {panelLabel(singlePanel, result.numQubits)}
         </h3>
         <div className="flex items-center gap-1">

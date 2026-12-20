@@ -70,7 +70,7 @@ function CircuitSummary() {
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden bg-[var(--color-surface)]">
       <div className="shrink-0 border-b border-[var(--color-border)] px-3 py-2">
-        <h3 className="text-xs font-semibold text-[var(--color-foreground)]">
+        <h3 className="text-sm font-semibold text-[var(--color-foreground)]">
           Inspector
         </h3>
         <p className="text-xs text-[var(--color-muted-foreground)]">
@@ -253,7 +253,7 @@ export function OperationInspector() {
     >
       <div className="flex shrink-0 items-center justify-between border-b border-[var(--color-border)] px-3 py-2">
         <div>
-          <h3 className="text-xs font-semibold text-[var(--color-foreground)]">
+          <h3 className="text-sm font-semibold text-[var(--color-foreground)]">
             Inspector
           </h3>
           <p className="text-xs text-[var(--color-muted-foreground)]">
