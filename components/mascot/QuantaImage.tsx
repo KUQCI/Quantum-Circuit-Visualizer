@@ -90,7 +90,7 @@ export function QuantaImage({
       className={cn(
         "quanta-image-card relative shrink-0 overflow-hidden rounded-xl border border-[var(--color-border)]",
         "bg-[color-mix(in_srgb,var(--color-surface)_88%,var(--color-cyan-quantum)_6%)] p-1.5",
-        "shadow-[0_0_0_1px_color-mix(in_srgb,var(--color-cyan-quantum)_20%,transparent),0_0_22px_color-mix(in_srgb,var(--color-gold-duck)_14%,transparent)]",
+        "shadow-[0_0_0_1px_var(--color-border)]",
         className
       )}
       style={{ width: px + 12, height: px + 12 }}

@@ -27,7 +27,7 @@ export function WalkthroughPanel() {
     <div className="space-y-2 rounded-lg border border-[var(--color-brand-border)] bg-[var(--color-brand-subtle)] p-3">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-brand)]">
+          <p className="text-[11px] font-semibold text-[var(--color-brand)]">
             Guided walkthrough
           </p>
           <h4 className="mt-1 text-sm font-semibold text-[var(--color-foreground)]">

@@ -19,7 +19,7 @@ function TitleScene({ storyboard }: { storyboard: AnimatedStoryboard }) {
 
   return (
     <div className="flex h-full flex-col items-center justify-center gap-2 px-5 text-center">
-      <span className="text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300">
+      <span className="text-xs font-semibold text-[var(--color-brand)]">
         {storyboard.module}
       </span>
       <h2 className="max-w-full animate-storyboard-pop text-2xl font-bold leading-tight sm:text-4xl">
@@ -111,7 +111,7 @@ function CircuitScene({
           </>
         ) : state ? (
           <div className="flex h-full flex-col items-center justify-center gap-1 text-center">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-300">
+            <span className="text-[11px] font-semibold text-[var(--color-brand)]">
               {fallbackPanels.join(" · ") || "State readout"}
             </span>
             <div className="flex flex-wrap justify-center gap-x-4 gap-y-1 font-mono text-xs text-slate-100 sm:text-sm">
@@ -161,7 +161,7 @@ function HistogramScene({
               </span>
               <div className="flex h-[68%] w-full max-w-16 items-end">
                 <div
-                  className="animate-storyboard-bar w-full rounded-t-md bg-gradient-to-t from-blue-600 to-cyan-300"
+                  className="animate-storyboard-bar w-full rounded-t-md bg-[var(--color-brand)]"
                   style={{
                     height: `${(count / maximum) * 100}%`,
                     animationDelay: `${index * 100}ms`,

@@ -163,7 +163,7 @@ export default function ProjectsPage() {
               {PROJECT_TEMPLATES.map((tpl) => (
                 <Card
                   key={tpl.id}
-                  className="transition-all hover:border-[var(--color-brand-border)]"
+                  className="transition-colors hover:border-[var(--color-brand-border)]"
                 >
                   <CardHeader className="pb-2">
                     <CardTitle className="text-base">{tpl.name}</CardTitle>
@@ -194,7 +194,7 @@ export default function ProjectsPage() {
           {projects.map((project) => (
             <Card
               key={project.id}
-              className="transition-all hover:border-[var(--color-border-strong)]"
+              className="transition-colors hover:border-[var(--color-border-strong)]"
             >
               <CardHeader className="pb-2">
                 <div className="space-y-1">

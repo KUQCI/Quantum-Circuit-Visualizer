@@ -283,7 +283,7 @@ export function BuildTour() {
       />
       <div
         className={cn(
-          "pointer-events-none absolute rounded-xl border-2 border-[var(--color-brand)] shadow-[0_0_0_9999px_rgba(0,0,0,0.02),0_0_24px_color-mix(in_srgb,var(--color-brand)_55%,transparent)]",
+          "pointer-events-none absolute rounded-xl border-2 border-[var(--color-brand)] shadow-[0_0_0_9999px_rgba(0,0,0,0.02)]",
           !reducedMotion && "transition-[left,top,width,height] duration-200 ease-out"
         )}
         style={panelStyle}

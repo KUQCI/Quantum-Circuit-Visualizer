@@ -473,7 +473,7 @@ export function LessonCircuitPreview({
             />
           </div>
           <div className="flex flex-wrap items-center gap-2 rounded border border-[var(--color-border)] px-2 py-1.5">
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
+            <span className="text-[11px] font-semibold text-[var(--color-muted-foreground)]">
               Qubit phases
             </span>
             <div className="flex items-center gap-3">

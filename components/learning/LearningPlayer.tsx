@@ -959,7 +959,7 @@ function LessonSectionCard({
   const miniCircuit = section.circuit;
   return (
     <div className="space-y-3 border-t border-[var(--color-border)] pt-4">
-      <p className="text-sm font-semibold uppercase tracking-wider text-[var(--color-brand)]">
+      <p className="text-sm font-semibold text-[var(--color-brand)]">
         Part {index + 1} of {lesson.sections.length}
       </p>
       <h2 className="text-base font-semibold">{section.heading}</h2>
@@ -1000,7 +1000,7 @@ function QuizCard({
   const correct = choice === question.answerIndex;
   return (
     <div className="space-y-3 border-t border-[var(--color-border)] pt-4">
-      <p className="text-sm font-semibold uppercase tracking-wider text-[var(--color-brand)]">
+      <p className="text-sm font-semibold text-[var(--color-brand)]">
         Quick check
       </p>
       <h2 className="text-base font-semibold">{question.question}</h2>
@@ -1060,7 +1060,7 @@ function DoneCard({
           className="h-14 w-14"
         />
         <div className="min-w-0 space-y-1">
-          <p className="text-sm font-semibold uppercase tracking-wider text-[var(--color-brand)]">
+          <p className="text-sm font-semibold text-[var(--color-brand)]">
             Achievements
           </p>
           <h2 className="text-base font-semibold">Circuit milestone complete!</h2>

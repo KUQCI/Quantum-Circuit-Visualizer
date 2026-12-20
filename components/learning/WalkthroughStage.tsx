@@ -125,7 +125,7 @@ export function WalkthroughStage({
               className="h-[72px] w-[72px]"
             />
             <div className="min-w-0 flex-1">
-              <p className="mb-2 text-sm font-semibold uppercase tracking-[0.14em] text-[var(--color-brand)]">
+              <p className="mb-2 text-sm font-semibold text-[var(--color-brand)]">
                 {scene.title}
               </p>
               <p className="text-[22px] leading-relaxed text-[var(--color-foreground)]">
@@ -212,7 +212,7 @@ export function WalkthroughStage({
           className="h-10 w-10"
         />
         <div className="min-w-0 flex-1">
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-[var(--color-brand)]">
+          <p className="mb-1 text-xs font-semibold text-[var(--color-brand)]">
             {scene.title}
           </p>
           <p className="text-sm leading-relaxed text-[var(--color-foreground)]">

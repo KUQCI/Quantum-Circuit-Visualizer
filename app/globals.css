@@ -10,53 +10,53 @@
 /* ── Dark theme (default) ── */
 :root,
 [data-theme="dark"] {
-  --color-ink: #050914;
-  --color-surface: #08111f;
-  --color-surface-2: #0b1628;
+  --color-ink: #0a0b0d;
+  --color-surface: #131417;
+  --color-surface-2: #1a1c20;
   --color-blue-qci: #2f80ed;
   --color-cyan-quantum: #7dd3fc;
   --color-gold-duck: #f6c453;
-  --color-status: #c084fc;
-  --color-status-border: rgba(168, 85, 247, 0.3);
+  --color-status: #a3a9b2;
+  --color-status-border: rgba(230, 232, 235, 0.16);
   --color-entrance-overlay: rgba(0, 0, 0, 0.6);
   --color-entrance-overlay-text: rgba(255, 255, 255, 0.9);
   --color-entrance-overlay-border: rgba(255, 255, 255, 0.3);
   --color-entrance-overlay-hover: rgba(255, 255, 255, 0.1);
-  --color-art-bg-start: #07111f;
-  --color-art-bg-mid: #0a1628;
-  --color-art-bg-end: #050914;
+  --color-art-bg-start: #131417;
+  --color-art-bg-mid: #101114;
+  --color-art-bg-end: #0a0b0d;
   --color-tour-backdrop: rgba(0, 0, 0, 0.65);
-  --color-academy-hero-start: rgba(8, 17, 31, 0.9);
-  --color-academy-hero-end: rgba(5, 9, 20, 0.6);
-  --color-academy-hero-glow: rgba(47, 128, 237, 0.18);
+  --color-academy-hero-start: #131417;
+  --color-academy-hero-end: #131417;
+  --color-academy-hero-glow: transparent;
 
-  --color-background: #050914;
-  --color-foreground: #e2e8f0;
-  --color-card: #08111f;
-  --color-card-foreground: #e2e8f0;
-  --color-canvas: #030712;
+  --color-background: #0d0e10;
+  --color-foreground: #e6e8eb;
+  --color-card: #131417;
+  --color-card-foreground: #e6e8eb;
+  --color-canvas: #08090a;
   --color-primary: #f6c453;
-  --color-primary-foreground: #050914;
-  --color-secondary: rgba(125, 211, 252, 0.1);
-  --color-secondary-foreground: #7dd3fc;
-  --color-muted: #0b1628;
-  --color-muted-foreground: #a8b4c4;
-  --color-accent: rgba(125, 211, 252, 0.12);
+  --color-primary-foreground: #0d0e10;
+  --color-secondary: rgba(230, 232, 235, 0.07);
+  --color-secondary-foreground: #e6e8eb;
+  --color-muted: #1a1c20;
+  --color-muted-foreground: #9ba1aa;
+  --color-accent: rgba(230, 232, 235, 0.07);
   --color-accent-foreground: #7dd3fc;
-  --color-border: rgba(125, 211, 252, 0.14);
-  --color-border-strong: rgba(125, 211, 252, 0.22);
-  --color-input: #0b1628;
-  --color-input-border: rgba(125, 211, 252, 0.2);
+  --color-border: rgba(230, 232, 235, 0.09);
+  --color-border-strong: rgba(230, 232, 235, 0.17);
+  --color-input: #1a1c20;
+  --color-input-border: rgba(230, 232, 235, 0.14);
   --color-ring: #2f80ed;
   --color-destructive: #f87171;
   --color-destructive-foreground: #1a0505;
   --color-viz-accent: #7dd3fc;
-  --color-toolbar: #08111f;
+  --color-toolbar: #131417;
   --color-brand: #7dd3fc;
   --color-brand-subtle: rgba(125, 211, 252, 0.1);
   --color-brand-hover: rgba(125, 211, 252, 0.08);
   --color-brand-border: rgba(125, 211, 252, 0.35);
-  --color-glass: rgba(5, 9, 20, 0.78);
+  --color-glass: rgba(13, 14, 16, 0.94);
   --color-success: #4ade80;
   --color-success-subtle: rgba(74, 222, 128, 0.12);
   --color-success-foreground: #86efac;
@@ -76,16 +76,16 @@
   --color-gate-two-fg: #042420;
   --color-gate-three: #6366f1;
   --color-gate-three-fg: #f2f4ff;
-  --color-gate-measure: #16243c;
-  --color-gate-measure-fg: #dbeafe;
-  --color-gate-nonunitary: #16243c;
-  --color-gate-barrier: #24344f;
-  --color-gate-modifier: #24344f;
+  --color-gate-measure: #262a30;
+  --color-gate-measure-fg: #e6e8eb;
+  --color-gate-nonunitary: #262a30;
+  --color-gate-barrier: #30353c;
+  --color-gate-modifier: #30353c;
   --color-wire: rgba(125, 211, 252, 0.34);
   --color-wire-classical: rgba(148, 163, 184, 0.5);
-  --shadow-card: 0 0 28px rgba(47, 128, 237, 0.1), 0 2px 12px rgba(0, 0, 0, 0.32);
-  --shadow-nav: 0 1px 0 rgba(125, 211, 252, 0.06);
-  --shadow-blue-glow: 0 0 32px rgba(47, 128, 237, 0.14), 0 0 12px rgba(125, 211, 252, 0.06);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-nav: 0 1px 0 rgba(230, 232, 235, 0.05);
+  --shadow-blue-glow: none;
   --app-header-height: 3.5rem;
   --color-gate-label: #161616;
   --color-viz-wire: #484f58;
@@ -97,41 +97,41 @@
 [data-theme="light"] {
   --color-ink: #050914;
   --color-surface: #ffffff;
-  --color-surface-2: #f1f5f9;
+  --color-surface-2: #efefed;
   --color-blue-qci: #1d4ed8;
   --color-cyan-quantum: #0369a1;
   --color-gold-duck: #b45309;
-  --color-status: #7e22ce;
-  --color-status-border: rgba(126, 34, 206, 0.35);
+  --color-status: #5b6068;
+  --color-status-border: rgba(15, 17, 20, 0.2);
   --color-entrance-overlay: rgba(255, 255, 255, 0.88);
   --color-entrance-overlay-text: #0f172a;
   --color-entrance-overlay-border: rgba(15, 23, 42, 0.2);
   --color-entrance-overlay-hover: rgba(15, 23, 42, 0.08);
-  --color-art-bg-start: #e0efff;
-  --color-art-bg-mid: #f1f5f9;
-  --color-art-bg-end: #f8fafc;
+  --color-art-bg-start: #efefed;
+  --color-art-bg-mid: #f5f5f3;
+  --color-art-bg-end: #fafaf9;
   --color-tour-backdrop: rgba(15, 23, 42, 0.42);
-  --color-academy-hero-start: rgba(255, 255, 255, 0.92);
-  --color-academy-hero-end: rgba(239, 246, 255, 0.86);
-  --color-academy-hero-glow: rgba(29, 78, 216, 0.1);
+  --color-academy-hero-start: #ffffff;
+  --color-academy-hero-end: #ffffff;
+  --color-academy-hero-glow: transparent;
 
-  --color-background: #f4f7fb;
-  --color-foreground: #0f172a;
+  --color-background: #f5f5f3;
+  --color-foreground: #111316;
   --color-card: #ffffff;
-  --color-card-foreground: #0f172a;
-  --color-canvas: #eef2f8;
+  --color-card-foreground: #111316;
+  --color-canvas: #ecece9;
   --color-primary: #1d4ed8;
   --color-primary-foreground: #ffffff;
-  --color-secondary: rgba(47, 128, 237, 0.08);
-  --color-secondary-foreground: #1e40af;
-  --color-muted: #eef2f8;
-  --color-muted-foreground: #5b6b7f;
-  --color-accent: rgba(47, 128, 237, 0.08);
+  --color-secondary: rgba(15, 17, 20, 0.05);
+  --color-secondary-foreground: #111316;
+  --color-muted: #efefed;
+  --color-muted-foreground: #5b6068;
+  --color-accent: rgba(15, 17, 20, 0.05);
   --color-accent-foreground: #1d4ed8;
-  --color-border: rgba(15, 23, 42, 0.1);
-  --color-border-strong: rgba(47, 128, 237, 0.25);
+  --color-border: rgba(15, 17, 20, 0.1);
+  --color-border-strong: rgba(15, 17, 20, 0.2);
   --color-input: #ffffff;
-  --color-input-border: rgba(15, 23, 42, 0.12);
+  --color-input-border: rgba(15, 17, 20, 0.16);
   --color-ring: #1d4ed8;
   --color-destructive: #dc2626;
   --color-destructive-foreground: #ffffff;
@@ -141,7 +141,7 @@
   --color-brand-subtle: rgba(47, 128, 237, 0.08);
   --color-brand-hover: rgba(47, 128, 237, 0.06);
   --color-brand-border: rgba(29, 78, 216, 0.36);
-  --color-glass: rgba(255, 255, 255, 0.88);
+  --color-glass: rgba(255, 255, 255, 0.96);
   --color-success: #15803d;
   --color-success-subtle: rgba(22, 101, 52, 0.1);
   --color-success-foreground: #166534;
@@ -161,18 +161,18 @@
   --color-gate-two-fg: #ffffff;
   --color-gate-three: #3730a3;
   --color-gate-three-fg: #ffffff;
-  --color-gate-measure: #334155;
+  --color-gate-measure: #3a3f47;
   --color-gate-measure-fg: #ffffff;
-  --color-gate-nonunitary: #334155;
-  --color-gate-barrier: #475569;
-  --color-gate-modifier: #475569;
+  --color-gate-nonunitary: #3a3f47;
+  --color-gate-barrier: #4d535c;
+  --color-gate-modifier: #4d535c;
   --color-wire: rgba(15, 23, 42, 0.3);
   --color-wire-classical: rgba(71, 85, 105, 0.55);
-  --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 16px rgba(47, 128, 237, 0.06);
-  --shadow-nav: 0 1px 0 rgba(15, 23, 42, 0.06);
-  --shadow-blue-glow: 0 0 24px rgba(47, 128, 237, 0.1);
+  --shadow-card: 0 1px 2px rgba(15, 17, 20, 0.06);
+  --shadow-nav: 0 1px 0 rgba(15, 17, 20, 0.06);
+  --shadow-blue-glow: none;
   --app-header-height: 3.5rem;
-  --color-gate-label: #0f172a;
+  --color-gate-label: #111316;
   --color-viz-wire: #94a3b8;
   --color-viz-line: #1d4ed8;
   --color-error-border: rgba(220, 38, 38, 0.25);
@@ -221,19 +221,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Atmospheric QCI backdrop (content pages; workspace keeps solid fill) */
-body:not([data-workspace-body]) {
-  background-image:
-    radial-gradient(ellipse 80% 50% at 10% -10%, rgba(47, 128, 237, 0.16), transparent 55%),
-    radial-gradient(ellipse 60% 40% at 90% 0%, rgba(125, 211, 252, 0.08), transparent 50%),
-    radial-gradient(ellipse 50% 30% at 50% 100%, rgba(246, 196, 83, 0.04), transparent 55%);
-  background-attachment: fixed;
-}
-
-html[data-workspace="true"] body {
-  background-image: none;
-}
-
 .font-mono {
   font-family: var(--font-mono);
 }
@@ -257,7 +244,7 @@ html[data-workspace="true"] body {
 
 .page-title {
   font-size: 1.5rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--color-foreground);
 }
@@ -272,14 +259,12 @@ html[data-workspace="true"] body {
   border: 1px solid var(--color-border);
   background: var(--color-glass);
   box-shadow: var(--shadow-nav);
-  backdrop-filter: blur(8px);
 }
 
 .glass-nav-compact {
   border-bottom: 1px solid var(--color-border);
-  background: color-mix(in srgb, var(--color-ink) 88%, transparent);
+  background: color-mix(in srgb, var(--color-ink) 96%, transparent);
   box-shadow: var(--shadow-nav);
-  backdrop-filter: blur(10px);
 }
 
 .quanta-entrance-skip {
@@ -303,8 +288,6 @@ html[data-theme="light"] .composer-footer-project-label {
 /* ── QCI brand utilities (aligned with qcinit.tech) ── */
 .mono-label {
   font-family: var(--font-mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 .qci-section {
@@ -320,11 +303,9 @@ html[data-theme="light"] .composer-footer-project-label {
 .qci-section-eyebrow {
   margin-bottom: 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--color-cyan-quantum) 80%, transparent);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-muted-foreground);
 }
 
 .qci-section-title {
@@ -344,22 +325,17 @@ html[data-theme="light"] .composer-footer-project-label {
 }
 
 .technical-panel {
-  border: 1px solid color-mix(in srgb, var(--color-cyan-quantum) 16%, transparent);
+  border: 1px solid var(--color-border);
   border-radius: 1rem;
-  background: color-mix(in srgb, var(--color-surface) 88%, transparent);
-  box-shadow: var(--shadow-blue-glow);
+  background: var(--color-surface);
   transition:
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    transform 0.25s ease;
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .technical-panel:hover {
-  border-color: color-mix(in srgb, var(--color-cyan-quantum) 35%, transparent);
-  transform: translateY(-2px);
-  box-shadow:
-    0 0 36px rgba(47, 128, 237, 0.16),
-    0 8px 24px rgba(0, 0, 0, 0.28);
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-2);
 }
 
 .status-pill {
@@ -369,9 +345,7 @@ html[data-theme="light"] .composer-footer-project-label {
   border: 1px solid var(--color-status-border);
   padding: 0.2rem 0.65rem;
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
   color: var(--color-status);
 }
 
@@ -387,12 +361,7 @@ html[data-theme="light"] .composer-footer-project-label {
 
 .qci-divider {
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in srgb, var(--color-cyan-quantum) 35%, transparent),
-    transparent
-  );
+  background: var(--color-border);
 }
 
 .workspace-shell {
@@ -581,20 +550,16 @@ html:not([data-theme="light"]) .quanta-gate {
 
 .quanta-gate:hover {
   background: color-mix(in srgb, var(--gate) 28%, var(--color-card));
-  transform: translateY(-1px);
 }
 
 .quanta-gate--selected,
 .quanta-gate--selected:hover {
-  box-shadow:
-    0 0 0 2px var(--color-gold-duck),
-    0 0 18px -4px color-mix(in srgb, var(--color-gold-duck) 70%, transparent);
+  box-shadow: 0 0 0 2px var(--color-gold-duck);
 }
 
 .quanta-control-dot {
   border-radius: 9999px;
   background: var(--color-gate-two);
-  box-shadow: 0 0 10px -2px color-mix(in srgb, var(--color-gate-two) 80%, transparent);
 }
 
 .quanta-wire {
@@ -1091,69 +1056,46 @@ button:disabled,
 
 .motion-lift {
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+    border-color 0.15s ease,
+    background-color 0.15s ease;
 }
 
 .motion-lift:hover {
-  transform: translateY(-3px);
+  border-color: var(--color-border-strong);
 }
 
-.motion-aurora {
-  animation: motion-aurora 10s ease-in-out infinite;
-}
-
-.motion-grid-drift {
-  animation: motion-grid-drift 28s linear infinite;
+.motion-aurora,
+.motion-grid-drift,
+.motion-hero-shimmer {
+  animation: none;
 }
 
 .motion-hero-shimmer {
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    rgba(125, 211, 252, 0.08) 40%,
-    transparent 60%
-  );
-  background-size: 200% 100%;
-  animation: motion-shimmer 7s ease-in-out infinite;
-}
-
-.motion-status-pulse {
-  animation: motion-pulse-soft 2.8s ease-in-out infinite;
+  display: none;
 }
 
 .academy-card {
   transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease,
-    opacity 0.25s ease;
+    border-color 0.15s ease,
+    background-color 0.15s ease,
+    opacity 0.15s ease;
 }
 
 .academy-card:hover {
-  transform: translateY(-2px);
+  border-color: var(--color-border-strong);
 }
 
 .academy-hero {
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 0% 0%, rgba(47, 128, 237, 0.14), transparent 55%),
-    radial-gradient(ellipse at 100% 100%, rgba(246, 196, 83, 0.08), transparent 50%),
-    linear-gradient(135deg, var(--color-academy-hero-start) 0%, var(--color-academy-hero-end) 100%);
+  background: var(--color-academy-hero-start);
 }
 
 .academy-hero::before {
   content: "";
   position: absolute;
   inset: -20%;
-  background: radial-gradient(
-    ellipse at 30% 20%,
-    var(--color-academy-hero-glow),
-    transparent 55%
-  );
-  animation: motion-aurora 12s ease-in-out infinite;
+  display: none;
   pointer-events: none;
   z-index: 0;
 }
@@ -1179,7 +1121,7 @@ button:disabled,
   display: inline-flex;
   align-items: center;
   padding: 0.125rem 0.5rem;
-  background: linear-gradient(90deg, rgba(47, 128, 237, 0.15), rgba(125, 211, 252, 0.12));
+  background: var(--color-brand-subtle);
   color: var(--color-brand);
   border: 1px solid var(--color-brand-border);
   border-radius: 9999px;
@@ -1205,7 +1147,7 @@ button:disabled,
 }
 
 .academy-progress-fill {
-  background: linear-gradient(90deg, var(--color-brand), #a78bfa);
+  background: var(--color-brand);
 }
 
 .academy-card-complete {
@@ -1241,22 +1183,9 @@ button:disabled,
   --quanta-accent: var(--color-brand);
   --quanta-tail-x: 50%;
   position: fixed;
-  background:
-    radial-gradient(
-      120% 140% at 0% 0%,
-      color-mix(in srgb, var(--quanta-accent) 18%, transparent),
-      transparent 55%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--color-card) 92%, var(--color-foreground) 8%),
-      var(--color-card)
-    );
-  border-color: color-mix(in srgb, var(--quanta-accent) 55%, var(--color-border));
-  box-shadow:
-    0 18px 44px rgb(0 0 0 / 0.38),
-    0 0 26px color-mix(in srgb, var(--quanta-accent) 22%, transparent),
-    inset 0 1px 0 color-mix(in srgb, var(--color-foreground) 10%, transparent);
+  background: var(--color-card);
+  border-color: var(--color-border-strong);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.28);
   animation: quanta-buddy-bubble-in 320ms cubic-bezier(0.22, 1.25, 0.36, 1) both;
 }
 
@@ -1311,10 +1240,8 @@ button:disabled,
 
 .quanta-buddy-bubble-name {
   margin-bottom: 0.125rem;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: color-mix(in srgb, var(--quanta-accent) 78%, var(--color-foreground));
 }
 
@@ -1806,10 +1733,10 @@ button:disabled,
 }
 
 .quanta-buddy-sprite[data-feed-hover="true"] {
-  filter: var(--quanta-skin-filter, )
-    drop-shadow(
-      0 0 12px color-mix(in srgb, var(--color-brand) 70%, transparent)
-    );
+  filter: var(--quanta-skin-filter, none);
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+  border-radius: 9999px;
 }
 
 .quanta-burst > span {

@@ -61,7 +61,7 @@ export function AchievementBadge({ achievementId }: { achievementId: string }) {
   return (
     <div
       className={cn(
-        "academy-badge flex flex-col items-center rounded-xl border p-4 text-center transition-all",
+        "academy-badge flex flex-col items-center rounded-xl border p-4 text-center transition-colors",
         unlocked
           ? "border-[var(--color-brand-border)] bg-[var(--color-brand-subtle)]"
           : "border-[var(--color-border)] opacity-80"
