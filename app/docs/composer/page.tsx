@@ -21,7 +21,7 @@ const sections = [
       "Graphical circuit editor — drag gates onto qubit wires. Select a gate for the action bar (info, copy, move, delete).",
       "Toolbar — undo/redo, alignment modes, inspect mode with step-through controls.",
       "Phase disks — optional visualization at each qubit wire end (single-qubit circuits). Toggle via View → Phase disks.",
-      "Visualizations — Probabilities, Q-sphere, Statevector, and Measurement histogram panels at the bottom. Configure via View → Panels.",
+      "Visualizations — Probabilities, Bloch/Q-sphere, Statevector, and Measurement histogram panels at the bottom. Configure via View → Panels.",
     ],
   },
   {
@@ -44,10 +44,10 @@ const sections = [
     title: "Visualizations",
     items: [
       "Probabilities — bar chart of measurement outcome percentages (up to 8 qubits in IBM; we simulate up to 6).",
-      "Q-sphere — global view of the quantum state on a sphere (ignores measurements during simulation).",
+      "Bloch sphere / Q-sphere — with one qubit the panel is a Bloch sphere showing the qubit's state as a single vector; with two or more qubits it becomes a Q-sphere with one point per basis state (ignores measurements during simulation).",
       "Statevector — table view with real/imaginary amplitudes, phase, and probability; toggle to bar chart.",
       "Measurement histogram — shot counts after running the circuit on the local simulator.",
-      "Live visualizations (Probabilities, Q-sphere, Statevector) use a client-side statevector simulator and ignore measurement operations, matching IBM Composer behavior.",
+      "Live visualizations (Probabilities, Bloch/Q-sphere, Statevector) use a client-side statevector simulator and ignore measurement operations, matching IBM Composer behavior.",
     ],
   },
   {
@@ -126,7 +126,7 @@ export default function ComposerGuidePage() {
         <CardContent className="space-y-2 text-sm text-[var(--color-muted-foreground)]">
           <p>1. Open the Composer editor.</p>
           <p>2. Drag an H gate onto q[0], then a CX from q[0] to q[1].</p>
-          <p>3. Watch the Probabilities and Q-sphere panels update live.</p>
+          <p>3. Watch the Probabilities and Bloch/Q-sphere panels update live.</p>
           <p>4. Edit the Qiskit code on the right — changes sync to the canvas.</p>
           <p>5. Save your project or export Qiskit code via Run circuit.</p>
         </CardContent>

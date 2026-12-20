@@ -1171,7 +1171,7 @@ const LESSON_CONTENT: Record<
       {
         heading: "Inspect a real example",
         body:
-          "Use the H example and open Results → Probabilities, then inspect the phase display and Bloch visualization. Move through the operation in the Inspector to compare before and after.\n\nUse the labels consistently: basis-state amplitudes are not the same thing as histogram counts.",
+          "Use the H example and open Results → Probabilities, then inspect the phase display and the Bloch sphere. Move through the operation in the Inspector to compare before and after.\n\nUse the labels consistently: basis-state amplitudes are not the same thing as histogram counts.",
         quantaNote: "Three panels, one state, different questions.",
       },
     ],

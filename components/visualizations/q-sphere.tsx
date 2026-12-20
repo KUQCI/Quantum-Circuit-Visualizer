@@ -19,6 +19,15 @@ const QSphere3D = dynamic(
   }
 );
 
+/**
+ * Naming convention: one qubit is drawn as a Bloch sphere (a single Bloch
+ * vector); two or more qubits are drawn as a Q-sphere (one point per basis
+ * state, as in Qiskit's plot_state_qsphere).
+ */
+export function sphereLabel(numQubits: number): "Bloch sphere" | "Q-sphere" {
+  return numQubits === 1 ? "Bloch sphere" : "Q-sphere";
+}
+
 interface QSphereProps {
   points: QSpherePoint[];
   numQubits: number;
@@ -45,7 +54,7 @@ export function QSphere({
   if (numQubits === 0) {
     return (
       <div className="flex h-full items-center justify-center text-xs text-[var(--color-muted-foreground)]">
-        Add qubits to see Q-sphere
+        Add qubits to see the Q-sphere
       </div>
     );
   }

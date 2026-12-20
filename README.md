@@ -1,4 +1,4 @@
-# Qiskit Visualizer
+# Quantum Circuit Visualizer
 
 A full-stack quantum circuit editor and converter that bidirectionally transforms between visual circuit diagrams and Qiskit Python code. Built on a unified JSON intermediate representation (IR) that serves as the single source of truth for all circuit state.
 

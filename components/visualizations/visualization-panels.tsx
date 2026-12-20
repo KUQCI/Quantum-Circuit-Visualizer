@@ -15,7 +15,7 @@ import { useElementSize } from "@/lib/use-element-size";
 import { useEditorUiStore } from "@/store/editor-ui-store";
 import { useExecutionStore } from "@/store/execution-store";
 import { ProbabilityChart } from "./probability-chart";
-import { QSphere } from "./q-sphere";
+import { QSphere, sphereLabel } from "./q-sphere";
 import { StatevectorChart } from "./statevector-chart";
 import { MeasurementHistogram } from "./measurement-histogram";
 import {
@@ -44,12 +44,15 @@ interface VisualizationPanelsProps {
 
 type VizPanelId = "probabilities" | "qsphere" | "statevector" | "histogram";
 
-const PANEL_LABELS: Record<VizPanelId, string> = {
+const PANEL_LABELS: Record<Exclude<VizPanelId, "qsphere">, string> = {
   probabilities: "Probabilities",
-  qsphere: "Q-sphere",
   statevector: "Statevector",
   histogram: "Measurement Results",
 };
+
+function panelLabel(panelId: VizPanelId, numQubits: number): string {
+  return panelId === "qsphere" ? sphereLabel(numQubits) : PANEL_LABELS[panelId];
+}
 
 const PANEL_IDS: VizPanelId[] = [
   "probabilities",
@@ -147,7 +150,7 @@ function VizPanelShell({
             className="composer-toolbar-btn flex h-5 w-5 items-center justify-center rounded"
             onClick={onToggle}
             aria-expanded={!collapsed}
-            aria-label={collapsed ? `Expand ${PANEL_LABELS[panelId]}` : `Collapse ${PANEL_LABELS[panelId]}`}
+            aria-label={collapsed ? `Expand ${panelLabel(panelId, result.numQubits)}` : `Collapse ${panelLabel(panelId, result.numQubits)}`}
             title={collapsed ? "Expand" : "Collapse"}
           >
             {collapsed ? (
@@ -158,7 +161,7 @@ function VizPanelShell({
           </button>
         )}
         <h3 className="truncate text-xs font-semibold text-[var(--color-foreground)]">
-          {PANEL_LABELS[panelId]}
+          {panelLabel(panelId, result.numQubits)}
         </h3>
       </div>
       {!collapsed && (
@@ -265,9 +268,11 @@ function VizLayoutControl({
 function PanelPicker({
   vizPanels,
   setVizPanel,
+  numQubits,
 }: {
   vizPanels: Record<VizPanelId, boolean>;
   setVizPanel: (panel: VizPanelId, show: boolean) => void;
+  numQubits: number;
 }) {
   const visibleCount = PANEL_IDS.filter((panelId) => vizPanels[panelId]).length;
 
@@ -306,7 +311,7 @@ function PanelPicker({
                 }
               }}
             >
-              {PANEL_LABELS[panelId]}
+              {panelLabel(panelId, numQubits)}
             </DropdownMenuCheckboxItem>
           );
         })}
@@ -394,7 +399,7 @@ export function VisualizationPanels({
       <div ref={rootRef} className="flex h-full flex-col items-center justify-center gap-2 bg-[var(--color-background)] px-4 text-center text-xs text-[var(--color-muted-foreground)]">
         <p>All result panels are collapsed.</p>
         <div className="flex items-center gap-2">
-          <PanelPicker vizPanels={vizPanels} setVizPanel={setVizPanel} />
+          <PanelPicker vizPanels={vizPanels} setVizPanel={setVizPanel} numQubits={result.numQubits} />
           <button
             type="button"
             className="text-[var(--color-brand)] hover:underline"
@@ -434,11 +439,11 @@ export function VisualizationPanels({
                 )}
                 onClick={() => setActiveTab(panelId)}
               >
-                {PANEL_LABELS[panelId]}
+                {panelLabel(panelId, result.numQubits)}
               </button>
             ))}
           </div>
-          <PanelPicker vizPanels={vizPanels} setVizPanel={setVizPanel} />
+          <PanelPicker vizPanels={vizPanels} setVizPanel={setVizPanel} numQubits={result.numQubits} />
           {layoutTier !== "mobile" && (
             <VizLayoutControl vizLayout={vizLayout} onChange={setVizLayout} />
           )}
@@ -446,10 +451,10 @@ export function VisualizationPanels({
         <div
           className="flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden p-2 sm:p-3"
           role="tabpanel"
-          aria-label={PANEL_LABELS[activeTab]}
+          aria-label={panelLabel(activeTab, result.numQubits)}
         >
           <p className="sr-only">
-            {PANEL_LABELS[activeTab]}
+            {panelLabel(activeTab, result.numQubits)}
           </p>
           <PanelBody panelId={activeTab} result={result} lastResult={lastResult} />
         </div>
@@ -470,7 +475,7 @@ export function VisualizationPanels({
             </span>
           </div>
           <div className="flex items-center gap-1">
-            <PanelPicker vizPanels={vizPanels} setVizPanel={setVizPanel} />
+            <PanelPicker vizPanels={vizPanels} setVizPanel={setVizPanel} numQubits={result.numQubits} />
             <VizLayoutControl vizLayout={vizLayout} onChange={setVizLayout} />
           </div>
         </div>
@@ -520,10 +525,10 @@ export function VisualizationPanels({
     <div ref={rootRef} className="flex h-full min-h-0 flex-col bg-[var(--color-background)]">
       <div className="flex h-7 shrink-0 items-center justify-between border-b border-[var(--color-border)] px-2">
         <h3 className="truncate text-xs font-semibold text-[var(--color-foreground)]">
-          {PANEL_LABELS[singlePanel]}
+          {panelLabel(singlePanel, result.numQubits)}
         </h3>
         <div className="flex items-center gap-1">
-          <PanelPicker vizPanels={vizPanels} setVizPanel={setVizPanel} />
+          <PanelPicker vizPanels={vizPanels} setVizPanel={setVizPanel} numQubits={result.numQubits} />
           {layoutTier !== "mobile" && (
             <VizLayoutControl vizLayout={vizLayout} onChange={setVizLayout} />
           )}
