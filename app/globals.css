@@ -10,9 +10,9 @@
 /* ── Dark theme (default) ── */
 :root,
 [data-theme="dark"] {
-  --color-ink: #050914;
-  --color-surface: #08111f;
-  --color-surface-2: #0b1628;
+  --color-ink: #060a12;
+  --color-surface: #080e18;
+  --color-surface-2: #0a1422;
   --color-blue-qci: #2f80ed;
   --color-cyan-quantum: #7dd3fc;
   --color-gold-duck: #f6c453;
@@ -22,41 +22,41 @@
   --color-entrance-overlay-text: rgba(255, 255, 255, 0.9);
   --color-entrance-overlay-border: rgba(255, 255, 255, 0.3);
   --color-entrance-overlay-hover: rgba(255, 255, 255, 0.1);
-  --color-art-bg-start: #07111f;
-  --color-art-bg-mid: #0a1628;
-  --color-art-bg-end: #050914;
+  --color-art-bg-start: #08101c;
+  --color-art-bg-mid: #0a1424;
+  --color-art-bg-end: #060a12;
   --color-tour-backdrop: rgba(0, 0, 0, 0.65);
-  --color-academy-hero-start: rgba(8, 17, 31, 0.9);
-  --color-academy-hero-end: rgba(5, 9, 20, 0.6);
-  --color-academy-hero-glow: rgba(47, 128, 237, 0.18);
+  --color-academy-hero-start: rgba(8, 14, 24, 0.9);
+  --color-academy-hero-end: rgba(6, 10, 18, 0.6);
+  --color-academy-hero-glow: rgba(15, 98, 254, 0.2);
 
-  --color-background: #050914;
+  --color-background: #060a12;
   --color-foreground: #e2e8f0;
-  --color-card: #08111f;
+  --color-card: #0b1220;
   --color-card-foreground: #e2e8f0;
-  --color-canvas: #030712;
-  --color-primary: #f6c453;
-  --color-primary-foreground: #050914;
-  --color-secondary: rgba(125, 211, 252, 0.1);
-  --color-secondary-foreground: #7dd3fc;
-  --color-muted: #0b1628;
-  --color-muted-foreground: #a8b4c4;
-  --color-accent: rgba(125, 211, 252, 0.12);
-  --color-accent-foreground: #7dd3fc;
-  --color-border: rgba(125, 211, 252, 0.14);
-  --color-border-strong: rgba(125, 211, 252, 0.22);
-  --color-input: #0b1628;
-  --color-input-border: rgba(125, 211, 252, 0.2);
-  --color-ring: #2f80ed;
+  --color-canvas: #040810;
+  --color-primary: #0f62fe;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: rgba(69, 137, 255, 0.12);
+  --color-secondary-foreground: #a6c8ff;
+  --color-muted: #0a1422;
+  --color-muted-foreground: #9fb6d3;
+  --color-accent: rgba(69, 137, 255, 0.14);
+  --color-accent-foreground: #78a9ff;
+  --color-border: rgba(120, 169, 255, 0.16);
+  --color-border-strong: rgba(120, 169, 255, 0.26);
+  --color-input: #0c1524;
+  --color-input-border: rgba(120, 169, 255, 0.24);
+  --color-ring: #4589ff;
   --color-destructive: #f87171;
   --color-destructive-foreground: #1a0505;
-  --color-viz-accent: #7dd3fc;
-  --color-toolbar: #08111f;
-  --color-brand: #7dd3fc;
-  --color-brand-subtle: rgba(125, 211, 252, 0.1);
-  --color-brand-hover: rgba(125, 211, 252, 0.08);
-  --color-brand-border: rgba(125, 211, 252, 0.35);
-  --color-glass: rgba(5, 9, 20, 0.78);
+  --color-viz-accent: #33b1ff;
+  --color-toolbar: #080e18;
+  --color-brand: #78a9ff;
+  --color-brand-subtle: rgba(69, 137, 255, 0.14);
+  --color-brand-hover: rgba(69, 137, 255, 0.1);
+  --color-brand-border: rgba(120, 169, 255, 0.4);
+  --color-glass: rgba(6, 10, 18, 0.78);
   --color-success: #4ade80;
   --color-success-subtle: rgba(74, 222, 128, 0.12);
   --color-success-foreground: #86efac;
@@ -66,7 +66,7 @@
   --color-warning-subtle: rgba(246, 196, 83, 0.12);
   --color-gate-h: #f6c453;
   --color-gate-h-fg: #0a1020;
-  --color-gate-pauli: #7dd3fc;
+  --color-gate-pauli: #78a9ff;
   --color-gate-pauli-fg: #05131f;
   --color-gate-phase: #2f80ed;
   --color-gate-phase-fg: #f3f9ff;
@@ -81,11 +81,11 @@
   --color-gate-nonunitary: #16243c;
   --color-gate-barrier: #24344f;
   --color-gate-modifier: #24344f;
-  --color-wire: rgba(125, 211, 252, 0.34);
+  --color-wire: rgba(120, 169, 255, 0.36);
   --color-wire-classical: rgba(148, 163, 184, 0.5);
-  --shadow-card: 0 0 28px rgba(47, 128, 237, 0.1), 0 2px 12px rgba(0, 0, 0, 0.32);
-  --shadow-nav: 0 1px 0 rgba(125, 211, 252, 0.06);
-  --shadow-blue-glow: 0 0 32px rgba(47, 128, 237, 0.14), 0 0 12px rgba(125, 211, 252, 0.06);
+  --shadow-card: 0 0 28px rgba(15, 98, 254, 0.12), 0 2px 12px rgba(0, 0, 0, 0.32);
+  --shadow-nav: 0 1px 0 rgba(120, 169, 255, 0.07);
+  --shadow-blue-glow: 0 0 32px rgba(15, 98, 254, 0.18), 0 0 12px rgba(120, 169, 255, 0.08);
   --app-header-height: 3.5rem;
   --color-gate-label: #161616;
   --color-viz-wire: #484f58;
@@ -651,7 +651,7 @@ html:not([data-theme="light"]) .quanta-gate {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--color-gold-duck);
+  background: var(--color-brand);
   transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .kuqci-nav-link:hover::after,
