@@ -1,11 +1,13 @@
 "use client";
 
 import { useMemo } from "react";
+import { Quaternion, Vector3 } from "three";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls, Sphere, Line } from "@react-three/drei";
 import type { QSpherePoint } from "@/lib/quantum-state";
 import { phaseToColor } from "@/lib/quantum-state";
 import { useThemeStore } from "@/store/theme-store";
+import { blochArrow, stateToScene } from "@/lib/sphere-geometry";
 
 interface QSphereSceneProps {
   points: QSpherePoint[];
@@ -51,7 +53,7 @@ function StatePoint({ point }: { point: QSpherePoint }) {
   const size = Math.max(0.04, Math.sqrt(point.probability) * 0.22);
 
   return (
-    <mesh position={[point.x * 0.95, point.y * 0.95, point.z * 0.95]}>
+    <mesh position={stateToScene({ x: point.x * 0.95, y: point.y * 0.95, z: point.z * 0.95 })}>
       <sphereGeometry args={[size, 20, 20]} />
       <meshStandardMaterial
         color={color}
@@ -70,19 +72,26 @@ function BlochVector({
   vector: { x: number; y: number; z: number };
   color: string;
 }) {
-  const linePoints = useMemo(
-    (): [number, number, number][] => [
-      [0, 0, 0],
-      [vector.x * 0.95, vector.y * 0.95, vector.z * 0.95],
-    ],
-    [vector]
-  );
+  const arrow = useMemo(() => blochArrow(vector), [vector]);
+  const quaternion = useMemo(() => {
+    if (!arrow) return new Quaternion();
+    return new Quaternion().setFromUnitVectors(
+      new Vector3(0, 1, 0),
+      new Vector3(...arrow.direction)
+    );
+  }, [arrow]);
+
+  if (!arrow) return null;
 
   return (
     <group>
-      <Line points={linePoints} color={color} lineWidth={2} />
-      <mesh position={[vector.x * 0.95, vector.y * 0.95, vector.z * 0.95]}>
-        <sphereGeometry args={[0.07, 16, 16]} />
+      <Line
+        points={[[0, 0, 0], arrow.shaftEnd]}
+        color={color}
+        lineWidth={3}
+      />
+      <mesh position={arrow.headCenter} quaternion={quaternion}>
+        <coneGeometry args={[0.09, arrow.headLength, 24]} />
         <meshStandardMaterial
           color={color}
           emissive={color}
