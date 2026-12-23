@@ -85,7 +85,7 @@ export function ShortcutsDialog() {
             <section key={group.title} aria-labelledby={`shortcut-${group.title}`}>
               <h3
                 id={`shortcut-${group.title}`}
-                className="mb-2 text-xs font-semibold uppercase tracking-wider text-[var(--color-muted-foreground)]"
+                className="mb-2 text-xs font-semibold text-[var(--color-muted-foreground)]"
               >
                 {group.title}
               </h3>

@@ -152,7 +152,7 @@ export function QuantaEntrance() {
       <button
         type="button"
         onClick={finish}
-        className="quanta-entrance-skip pointer-events-auto absolute bottom-6 right-6 rounded-md border px-3 py-1.5 font-mono text-xs uppercase tracking-wider backdrop-blur transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]"
+        className="quanta-entrance-skip pointer-events-auto absolute bottom-6 right-6 rounded-md border px-3 py-1.5 font-mono text-xs backdrop-blur transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]"
       >
         Skip intro
       </button>

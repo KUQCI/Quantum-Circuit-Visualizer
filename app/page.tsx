@@ -24,7 +24,6 @@ import {
   Check,
   Code2,
   ExternalLink,
-  GraduationCap,
   MousePointerClick,
   PenLine,
   PlayCircle,
@@ -114,7 +113,7 @@ export default function HomePage() {
 
       {/* Hero */}
       <Reveal variant="fade" className="mb-10">
-        <section className="relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[radial-gradient(ellipse_at_top_left,color-mix(in_srgb,var(--color-brand)_16%,transparent),transparent_60%),radial-gradient(ellipse_at_bottom_right,color-mix(in_srgb,var(--color-primary)_12%,transparent),transparent_55%)]">
+        <section className="relative overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)]">
           <div className="relative grid items-center gap-8 px-5 py-10 sm:px-10 sm:py-14 md:grid-cols-[1fr_auto]">
             <div className="text-center md:text-left">
               <ExternalAnchor
@@ -130,15 +129,14 @@ export default function HomePage() {
                   unoptimized
                   aria-hidden
                 />
-                <span className="mono-label text-[0.7rem] tracking-[0.12em] text-[var(--color-brand)]">
+                <span className="font-mono text-xs text-[var(--color-muted-foreground)]">
                   Quantum Circuit Visualizer<span className="hidden sm:inline"> · KU QCI</span>
                 </span>
                 <ExternalLink className="h-3 w-3" aria-hidden />
               </ExternalAnchor>
 
               <h1 className="text-4xl font-semibold leading-[1.1] tracking-tight text-[var(--color-foreground)] sm:text-5xl">
-                Learn quantum computing,{" "}
-                <span className="text-[var(--color-brand)]">one gate at a time.</span>
+                Learn quantum computing, one gate at a time
               </h1>
               <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-[var(--color-muted-foreground)] sm:text-lg md:mx-0">
                 Start from zero. Quanta guides you through{" "}
@@ -149,7 +147,6 @@ export default function HomePage() {
               <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row sm:justify-center md:justify-start">
                 <Button asChild size="lg" className="h-12 gap-2 px-6 text-base">
                   <Link href={cta.href}>
-                    <GraduationCap className="h-5 w-5" aria-hidden />
                     {cta.label}
                     <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
@@ -162,21 +159,16 @@ export default function HomePage() {
                 {cta.detail}
               </p>
 
-              <ul className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm text-[var(--color-muted-foreground)] md:justify-start">
-                {promises.map((promise) => (
-                  <li key={promise} className="inline-flex items-center gap-1.5">
-                    <Check className="h-4 w-4 text-[var(--color-brand)]" aria-hidden />
-                    {promise}
-                  </li>
-                ))}
-              </ul>
+              <p className="mt-6 text-sm text-[var(--color-muted-foreground)]">
+                {promises.join(" · ")}
+              </p>
             </div>
 
             <div className="mx-auto flex w-full max-w-[16rem] flex-col items-center">
               <div className="relative mb-3 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 text-center text-sm leading-relaxed text-[var(--color-foreground)] shadow-sm">
                 {cta.returning
-                  ? "Welcome back! Ready for the next one?"
-                  : "Hi, I'm Quanta! Everyone starts with one qubit. Your first circuit takes about 3 minutes."}
+                  ? "Ready for the next lesson?"
+                  : "I'm Quanta. Everyone starts with one qubit, and your first circuit takes about 3 minutes."}
                 <span
                   aria-hidden
                   className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-b border-r border-[var(--color-border)] bg-[var(--color-surface)]"
@@ -199,7 +191,7 @@ export default function HomePage() {
       {/* How you'll learn */}
       <Reveal as="section" className="qci-section border-t border-[var(--color-border)]">
         <p className="qci-section-eyebrow">How it works</p>
-        <h2 className="qci-section-title">Learning that feels like playing</h2>
+        <h2 className="qci-section-title">Every lesson in three steps</h2>
         <p className="qci-section-lead">
           No walls of equations. Each lesson is a few minutes long and ends with
           you building something that works.

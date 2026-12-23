@@ -233,7 +233,7 @@ export default function ProgressPage() {
       {totalXp > 0 && (
         <>
           <section className="mb-8">
-            <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted-foreground)]">
+            <h2 className="mb-3 text-sm font-semibold text-[var(--color-muted-foreground)]">
               Mastery by module
             </h2>
             <div className="space-y-3">
@@ -276,14 +276,14 @@ export default function ProgressPage() {
       )}
 
       <section id="progress-backup" className="mb-8 scroll-mt-20">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted-foreground)]">
+        <h2 className="mb-3 text-sm font-semibold text-[var(--color-muted-foreground)]">
           Backup
         </h2>
         <ProgressBackupCard />
       </section>
 
       <section className="mb-8">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted-foreground)]">
+        <h2 className="mb-3 text-sm font-semibold text-[var(--color-muted-foreground)]">
           Skill Breakdown
         </h2>
         <div className="grid gap-2 sm:grid-cols-2">
@@ -300,7 +300,7 @@ export default function ProgressPage() {
       </section>
 
       <section>
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-[var(--color-muted-foreground)]">
+        <h2 className="mb-3 text-sm font-semibold text-[var(--color-muted-foreground)]">
           Stats
         </h2>
         <ul className="space-y-1 text-sm text-[var(--color-muted-foreground)]">

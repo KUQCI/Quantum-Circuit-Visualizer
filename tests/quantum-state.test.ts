@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   simulateCircuit,
   indexToQSphereCoords,
+  computeQubitBlochVector,
   nChooseK,
   bitStringIndex,
 } from "@/lib/quantum-state";
@@ -108,6 +109,39 @@ describe("Quantum State Simulation", () => {
     expect(result.blochVector!.x).toBeCloseTo(1);
     expect(result.blochVector!.y).toBeCloseTo(0);
     expect(result.blochVector!.z).toBeCloseTo(0);
+  });
+
+  it("computes one Bloch vector per qubit", () => {
+    const result = simulateCircuit(simpleSuperpositionCircuit);
+    expect(result.blochVectors).toHaveLength(1);
+    expect(result.blochVectors[0].x).toBeCloseTo(1);
+  });
+
+  it("gives entangled qubits a zero-length Bloch vector", () => {
+    const result = simulateCircuit(bellStateCircuit);
+    expect(result.blochVectors).toHaveLength(2);
+    for (const v of result.blochVectors) {
+      expect(Math.hypot(v.x, v.y, v.z)).toBeCloseTo(0);
+    }
+  });
+
+  it("keeps product-state qubits on the sphere surface", () => {
+    const circuit = createEmptyCircuit("H on q0", 2, 0);
+    circuit.operations = [
+      {
+        id: "op_h",
+        type: "h",
+        label: "H",
+        targets: ["q0"],
+        controls: [],
+        classicalTargets: [],
+        column: 0,
+      },
+    ];
+    const result = simulateCircuit(circuit);
+    expect(result.blochVectors[0].x).toBeCloseTo(1);
+    expect(result.blochVectors[1].z).toBeCloseTo(1);
+    expect(computeQubitBlochVector(result.amplitudes, 2, 1).z).toBeCloseTo(1);
   });
 
   it("rejects circuits with too many qubits", () => {

@@ -62,7 +62,7 @@ export function EmbedCircuit() {
       <div className="mx-auto flex max-w-5xl flex-col gap-4">
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-[var(--color-muted-foreground)]">
+            <p className="text-xs text-[var(--color-muted-foreground)]">
               Shared circuit
             </p>
             <h1 className="text-xl font-semibold">{circuit.name}</h1>

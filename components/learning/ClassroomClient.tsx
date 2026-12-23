@@ -452,7 +452,7 @@ export function ClassroomClient() {
               ) : (
                 <div className="overflow-x-auto rounded-lg border border-[var(--color-border)]">
                   <table className="w-full min-w-[900px] text-left text-sm">
-                    <thead className="bg-[var(--color-muted)]/40 text-xs uppercase text-[var(--color-muted-foreground)]">
+                    <thead className="bg-[var(--color-muted)]/40 text-xs text-[var(--color-muted-foreground)]">
                       <tr>
                         <th className="px-3 py-2.5">Learner</th>
                         <th className="px-3 py-2.5">Class</th>

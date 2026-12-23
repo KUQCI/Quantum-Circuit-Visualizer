@@ -38,7 +38,7 @@ export function NextStepCard({
       <div className="flex h-full flex-col gap-3 @lg:flex-row @lg:items-center @lg:justify-between">
         <div className="min-w-0 flex-1">
           {badge && (
-            <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-[var(--color-brand)]">
+            <p className="mb-1 text-xs font-semibold text-[var(--color-brand)]">
               {badge}
             </p>
           )}

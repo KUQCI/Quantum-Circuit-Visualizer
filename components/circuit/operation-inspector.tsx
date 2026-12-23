@@ -38,7 +38,7 @@ function QubitSelect({
 
   return (
     <div>
-      <label className="text-xs font-medium uppercase tracking-wide text-[var(--color-muted-foreground)]">
+      <label className="text-xs font-medium text-[var(--color-muted-foreground)]">
         {label}
       </label>
       <select
@@ -90,7 +90,7 @@ function CircuitSummary() {
         />
         <SummaryRow label="Depth" value={String(depth)} />
         <div>
-          <span className="text-xs font-medium uppercase tracking-wide text-[var(--color-muted-foreground)]">
+          <span className="text-xs font-medium text-[var(--color-muted-foreground)]">
             Validation
           </span>
           <div
@@ -131,7 +131,7 @@ function CircuitSummary() {
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="text-xs font-medium uppercase tracking-wide text-[var(--color-muted-foreground)]">
+      <span className="text-xs font-medium text-[var(--color-muted-foreground)]">
         {label}
       </span>
       <span className="truncate font-mono text-[var(--color-foreground)]">
@@ -168,7 +168,7 @@ export function OperationInspector() {
   const inspectContent = inspectMode ? (
     <>
       <div>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--color-muted-foreground)]">
+        <p className="mb-2 text-xs font-semibold text-[var(--color-muted-foreground)]">
           Step through
         </p>
         <StepTimeline />
@@ -394,7 +394,7 @@ export function OperationInspector() {
 
         {["rx", "ry", "rz"].includes(selected.type) && (
           <div>
-            <label className="text-xs font-medium uppercase tracking-wide text-[var(--color-muted-foreground)]">
+            <label className="text-xs font-medium text-[var(--color-muted-foreground)]">
               Angle (e.g. pi/2, 1.57, or a name like theta)
             </label>
             <div className="mt-1 flex gap-2">
@@ -430,7 +430,7 @@ export function OperationInspector() {
 function InspectorField({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <span className="text-xs font-medium uppercase tracking-wide text-[var(--color-muted-foreground)]">
+      <span className="text-xs font-medium text-[var(--color-muted-foreground)]">
         {label}
       </span>
       <p className="mt-0.5 font-mono text-[var(--color-foreground)]">{value}</p>

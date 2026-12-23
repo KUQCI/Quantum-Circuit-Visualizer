@@ -55,7 +55,7 @@ export function LessonPath() {
           <section key={moduleId} className="relative">
             {moduleIndex < MODULE_ORDER.length - 1 && (
               <div
-                className="lesson-path-line pointer-events-none absolute left-4 top-full hidden h-10 w-px bg-gradient-to-b from-[var(--color-brand)]/40 to-transparent sm:block"
+                className="lesson-path-line pointer-events-none absolute left-4 top-full hidden h-10 w-px bg-[var(--color-border-strong)] sm:block"
                 aria-hidden
               />
             )}

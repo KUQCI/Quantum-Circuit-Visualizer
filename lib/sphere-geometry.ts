@@ -6,7 +6,7 @@ export interface Vec3 {
 
 /**
  * Map quantum-state coordinates (z = |0⟩/|1⟩ polar axis, as used by the Bloch
- * vector and Q-sphere points) to three.js scene coordinates (Y up), so that
+ * vector) to three.js scene coordinates (Y up), so that
  * |0⟩ sits at the top of the sphere. This is a proper rotation, so
  * handedness is preserved: X → X, Z → Y, Y → -Z.
  */

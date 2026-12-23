@@ -94,7 +94,7 @@ export function QuantaWardrobe({
       <section aria-labelledby="quanta-wardrobe-hats">
         <h3
           id="quanta-wardrobe-hats"
-          className="mb-2 text-xs font-semibold uppercase tracking-wide"
+          className="mb-2 text-xs font-semibold "
         >
           Hats
         </h3>
@@ -146,7 +146,7 @@ export function QuantaWardrobe({
       <section aria-labelledby="quanta-wardrobe-colors" className="mt-4">
         <h3
           id="quanta-wardrobe-colors"
-          className="mb-2 text-xs font-semibold uppercase tracking-wide"
+          className="mb-2 text-xs font-semibold "
         >
           Colors
         </h3>
