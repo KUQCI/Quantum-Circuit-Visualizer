@@ -36,3 +36,8 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Build static site (GitHub Pages export)
+        run: npm run build:pages
+        env:
+          GITHUB_PAGES: "true"

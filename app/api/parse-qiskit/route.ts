@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
         {
           success: false,
           error: "Parsed circuit failed schema validation",
-          details: validated.error.errors.map((e) => e.message),
+          details: validated.error.issues.map((e) => e.message),
         },
         { status: 422 }
       );

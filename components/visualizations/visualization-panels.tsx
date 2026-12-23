@@ -74,7 +74,7 @@ function PanelBody({
     case "probabilities":
       return (
         <>
-          <p className="mb-1 shrink-0 text-[10px] leading-tight text-[var(--color-muted-foreground)]">
+          <p className="mb-1 shrink-0 text-xs leading-tight text-[var(--color-muted-foreground)]">
             Ideal |ψ|² (live, ignores measurements)
           </p>
           <div className="min-h-[132px] flex-1">
@@ -109,7 +109,7 @@ function PanelBody({
     case "histogram":
       return (
         <>
-          <p className="mb-1 shrink-0 text-[10px] leading-tight text-[var(--color-muted-foreground)]">
+          <p className="mb-1 shrink-0 text-xs leading-tight text-[var(--color-muted-foreground)]">
             Shot counts from Run circuit
           </p>
           <div className="min-h-[132px] flex-1">
@@ -159,7 +159,7 @@ function VizPanelShell({
             )}
           </button>
         )}
-        <h3 className="truncate text-xs font-semibold text-[var(--color-foreground)]">
+        <h3 className="truncate text-sm font-semibold text-[var(--color-foreground)]">
           {panelLabel(panelId, result.numQubits)}
         </h3>
       </div>
@@ -249,7 +249,7 @@ function VizLayoutControl({
           role="radio"
           aria-checked={vizLayout === layout}
           className={cn(
-            "rounded px-2 py-0.5 text-[10px] font-medium",
+            "rounded px-2 py-0.5 text-xs font-medium",
             vizLayout === layout
               ? "bg-[var(--color-brand-subtle)] text-[var(--color-brand)]"
               : "text-[var(--color-muted-foreground)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-foreground)]"
@@ -280,19 +280,19 @@ function PanelPicker({
       <DropdownMenuTrigger asChild>
         <button
           type="button"
-          className="inline-flex h-6 shrink-0 items-center gap-1 rounded px-2 text-[10px] font-medium text-[var(--color-muted-foreground)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-foreground)]"
+          className="inline-flex h-6 shrink-0 items-center gap-1 rounded px-2 text-xs font-medium text-[var(--color-muted-foreground)] hover:bg-[var(--color-secondary)] hover:text-[var(--color-foreground)]"
           aria-label="Choose result panels"
           title="Choose result panels"
         >
           <SlidersHorizontal className="h-3 w-3" />
           <span>Panels</span>
-          <span className="rounded bg-[var(--color-secondary)] px-1 text-[9px]">
+          <span className="rounded bg-[var(--color-secondary)] px-1 text-xs">
             {visibleCount}/4
           </span>
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="min-w-[12rem]">
-        <div className="px-2 py-1 text-[10px] font-semibold text-[var(--color-muted-foreground)]">
+        <div className="px-2 py-1 text-xs font-semibold text-[var(--color-muted-foreground)]">
           Show panels
         </div>
         {PANEL_IDS.map((panelId) => {
@@ -466,10 +466,10 @@ export function VisualizationPanels({
       <div ref={rootRef} className="flex h-full min-h-0 flex-col bg-[var(--color-background)]">
         <div className="flex h-7 shrink-0 items-center justify-between border-b border-[var(--color-border)] px-2">
           <div className="flex min-w-0 items-baseline gap-1.5">
-            <h3 className="truncate text-xs font-semibold text-[var(--color-foreground)]">
+            <h3 className="truncate text-sm font-semibold text-[var(--color-foreground)]">
               Multi view
             </h3>
-            <span className="shrink-0 text-[10px] text-[var(--color-muted-foreground)]">
+            <span className="shrink-0 text-xs text-[var(--color-muted-foreground)]">
               {activePanels.length} of 4 panels
             </span>
           </div>
@@ -523,7 +523,7 @@ export function VisualizationPanels({
   return (
     <div ref={rootRef} className="flex h-full min-h-0 flex-col bg-[var(--color-background)]">
       <div className="flex h-7 shrink-0 items-center justify-between border-b border-[var(--color-border)] px-2">
-        <h3 className="truncate text-xs font-semibold text-[var(--color-foreground)]">
+        <h3 className="truncate text-sm font-semibold text-[var(--color-foreground)]">
           {panelLabel(singlePanel, result.numQubits)}
         </h3>
         <div className="flex items-center gap-1">

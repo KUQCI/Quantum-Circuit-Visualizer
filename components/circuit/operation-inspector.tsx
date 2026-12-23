@@ -38,7 +38,7 @@ function QubitSelect({
 
   return (
     <div>
-      <label className="text-[11px] font-medium text-[var(--color-muted-foreground)]">
+      <label className="text-xs font-medium text-[var(--color-muted-foreground)]">
         {label}
       </label>
       <select
@@ -70,10 +70,10 @@ function CircuitSummary() {
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden bg-[var(--color-surface)]">
       <div className="shrink-0 border-b border-[var(--color-border)] px-3 py-2">
-        <h3 className="text-xs font-semibold text-[var(--color-foreground)]">
+        <h3 className="text-sm font-semibold text-[var(--color-foreground)]">
           Inspector
         </h3>
-        <p className="text-[10px] text-[var(--color-muted-foreground)]">
+        <p className="text-xs text-[var(--color-muted-foreground)]">
           Circuit summary
         </p>
       </div>
@@ -90,12 +90,12 @@ function CircuitSummary() {
         />
         <SummaryRow label="Depth" value={String(depth)} />
         <div>
-          <span className="text-[11px] font-medium text-[var(--color-muted-foreground)]">
+          <span className="text-xs font-medium text-[var(--color-muted-foreground)]">
             Validation
           </span>
           <div
             className={cn(
-              "mt-1 flex items-start gap-1.5 rounded border px-2 py-1.5 text-[11px]",
+              "mt-1 flex items-start gap-1.5 rounded border px-2 py-1.5 text-xs",
               ok
                 ? "border-[var(--color-success)]/30 bg-[var(--color-success)]/10 text-[var(--color-success)]"
                 : "border-[var(--color-warning)]/40 bg-[var(--color-warning)]/10 text-[var(--color-warning)]"
@@ -113,14 +113,14 @@ function CircuitSummary() {
             </span>
           </div>
           {!ok && (
-            <ul className="mt-2 space-y-1 text-[10px] text-[var(--color-warning)]">
+            <ul className="mt-2 space-y-1 text-xs text-[var(--color-warning)]">
               {validationWarnings.slice(0, 5).map((w, i) => (
                 <li key={i}>• {w}</li>
               ))}
             </ul>
           )}
         </div>
-        <p className="text-[10px] leading-relaxed text-[var(--color-muted-foreground)]">
+        <p className="text-xs leading-relaxed text-[var(--color-muted-foreground)]">
           Select a gate on the canvas to edit targets, controls, and parameters.
         </p>
       </div>
@@ -131,7 +131,7 @@ function CircuitSummary() {
 function SummaryRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="flex items-center justify-between gap-2">
-      <span className="text-[11px] font-medium text-[var(--color-muted-foreground)]">
+      <span className="text-xs font-medium text-[var(--color-muted-foreground)]">
         {label}
       </span>
       <span className="truncate font-mono text-[var(--color-foreground)]">
@@ -168,7 +168,7 @@ export function OperationInspector() {
   const inspectContent = inspectMode ? (
     <>
       <div>
-        <p className="mb-2 text-[11px] font-semibold text-[var(--color-muted-foreground)]">
+        <p className="mb-2 text-xs font-semibold text-[var(--color-muted-foreground)]">
           Step through
         </p>
         <StepTimeline />
@@ -253,10 +253,10 @@ export function OperationInspector() {
     >
       <div className="flex shrink-0 items-center justify-between border-b border-[var(--color-border)] px-3 py-2">
         <div>
-          <h3 className="text-xs font-semibold text-[var(--color-foreground)]">
+          <h3 className="text-sm font-semibold text-[var(--color-foreground)]">
             Inspector
           </h3>
-          <p className="text-[10px] text-[var(--color-muted-foreground)]">
+          <p className="text-xs text-[var(--color-muted-foreground)]">
             {gateDef?.fullName ?? selected.label}
           </p>
         </div>
@@ -394,7 +394,7 @@ export function OperationInspector() {
 
         {["rx", "ry", "rz"].includes(selected.type) && (
           <div>
-            <label className="text-[11px] font-medium text-[var(--color-muted-foreground)]">
+            <label className="text-xs font-medium text-[var(--color-muted-foreground)]">
               Angle (e.g. pi/2, 1.57, or a name like theta)
             </label>
             <div className="mt-1 flex gap-2">
@@ -410,7 +410,7 @@ export function OperationInspector() {
         )}
 
         {opWarnings.length > 0 && (
-          <div className="rounded border border-[var(--color-warning)]/40 bg-[var(--color-warning)]/10 p-2 text-[10px] text-[var(--color-warning)]">
+          <div className="rounded border border-[var(--color-warning)]/40 bg-[var(--color-warning)]/10 p-2 text-xs text-[var(--color-warning)]">
             {opWarnings.map((w, i) => (
               <div key={i}>{w}</div>
             ))}
@@ -418,7 +418,7 @@ export function OperationInspector() {
         )}
 
         {gateDef && (
-          <p className="text-[10px] leading-relaxed text-[var(--color-muted-foreground)]">
+          <p className="text-xs leading-relaxed text-[var(--color-muted-foreground)]">
             {gateDef.description}
           </p>
         )}
@@ -430,7 +430,7 @@ export function OperationInspector() {
 function InspectorField({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <span className="text-[11px] font-medium text-[var(--color-muted-foreground)]">
+      <span className="text-xs font-medium text-[var(--color-muted-foreground)]">
         {label}
       </span>
       <p className="mt-0.5 font-mono text-[var(--color-foreground)]">{value}</p>

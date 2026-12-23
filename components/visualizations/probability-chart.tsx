@@ -2,6 +2,7 @@
 
 import { useMemo } from "react";
 import type { ProbabilityEntry } from "@/lib/quantum-state";
+import { useElementSize } from "@/lib/use-element-size";
 
 interface ProbabilityChartProps {
   probabilities: ProbabilityEntry[];
@@ -16,25 +17,33 @@ export function ProbabilityChart({
   error,
   compact = false,
 }: ProbabilityChartProps) {
+  const { ref: boxRef, size: box } = useElementSize<HTMLDivElement>();
   const visible = useMemo(
     () => probabilities.filter((p) => p.probability > 1e-6),
     [probabilities]
   );
 
-  const chartHeight = compact ? 120 : 160;
+  // Fill the panel (scale 1:1) so axis text stays readable.
+  const chartHeight = compact
+    ? 120
+    : Math.min(360, Math.max(160, box.height || 200));
   const padding = compact
     ? { top: 12, right: 12, bottom: 24, left: 44 }
     : { top: 16, right: 12, bottom: 36, left: 44 };
   const scrollable = probabilities.length > 4;
   const needsWideSlots = probabilities.length > 8;
-  const innerW = compact
+  const baseInnerW = compact
     ? Math.max(probabilities.length * 48, 236)
-    : Math.max(probabilities.length * (needsWideSlots ? 52 : 36), 120);
+    : Math.max(probabilities.length * (needsWideSlots ? 60 : 56), 120);
+  const innerW = Math.max(
+    baseInnerW,
+    compact || !box.width ? 0 : box.width - padding.left - padding.right
+  );
   const innerH = chartHeight - padding.top - padding.bottom;
   const chartWidth = padding.left + innerW + padding.right;
   const barWidth = compact
     ? Math.min(72, innerW / Math.max(probabilities.length, 1) - 8)
-    : Math.min(40, innerW / Math.max(probabilities.length, 1) - 4);
+    : Math.min(56, innerW / Math.max(probabilities.length, 1) - 8);
   const probSum = probabilities.reduce((s, p) => s + p.probability, 0);
 
   if (error) {
@@ -55,7 +64,7 @@ export function ProbabilityChart({
 
   return (
     <div className="flex h-full min-h-0 flex-col overflow-hidden">
-      <div className="min-h-0 min-w-0 flex-1 overflow-auto">
+      <div ref={boxRef} className="min-h-0 min-w-0 flex-1 overflow-auto">
         <svg
           viewBox={`0 0 ${chartWidth} ${chartHeight}`}
           width="100%"
@@ -80,7 +89,7 @@ export function ProbabilityChart({
           x={12}
           y={padding.top + innerH / 2}
           fill="var(--color-muted-foreground)"
-          fontSize={compact ? 12 : 10}
+          fontSize={12}
           transform={`rotate(-90, 12, ${padding.top + innerH / 2})`}
           textAnchor="middle"
         >
@@ -103,7 +112,7 @@ export function ProbabilityChart({
                 x={padding.left - 8}
                 y={y + 3}
                 fill="var(--color-muted-foreground)"
-                fontSize={compact ? 12 : scrollable ? 10 : 9}
+                fontSize={12}
                 textAnchor="end"
               >
                 {tick}
@@ -150,7 +159,7 @@ export function ProbabilityChart({
                 x={x + barWidth / 2}
                 y={padding.top + innerH + 14}
                 fill="var(--color-muted-foreground)"
-                fontSize={compact ? 12 : scrollable ? 10 : 9}
+                fontSize={12}
                 textAnchor="middle"
                 fontFamily="monospace"
               >
@@ -161,7 +170,7 @@ export function ProbabilityChart({
                   x={x + barWidth / 2}
                   y={y - 4}
                   fill="var(--color-foreground)"
-                  fontSize={compact ? 11 : scrollable ? 10 : 8}
+                  fontSize={12}
                   textAnchor="middle"
                 >
                   {entry.percentage.toFixed(0)}%
@@ -182,12 +191,12 @@ export function ProbabilityChart({
       </svg>
       </div>
       {visible.length === 1 && (
-        <p className="mt-1 text-center text-[10px] text-[var(--color-muted-foreground)]">
+        <p className="mt-1 text-center text-xs text-[var(--color-muted-foreground)]">
           State: {visible[0].label} — {visible[0].percentage.toFixed(1)}%
         </p>
       )}
       {Math.abs(probSum - 1) > 0.01 && (
-        <p className="mt-1 text-center text-[10px] text-[var(--color-warning)]">
+        <p className="mt-1 text-center text-xs text-[var(--color-warning)]">
           Probabilities sum to {(probSum * 100).toFixed(1)}% (expected 100%)
         </p>
       )}

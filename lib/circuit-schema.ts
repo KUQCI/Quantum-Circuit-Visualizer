@@ -25,7 +25,7 @@ export const OperationSchema = z.object({
   classicalTargets: z.array(z.string()).default([]),
   column: z.number().int().min(0),
   parameters: z.array(ParameterSchema).optional(),
-  metadata: z.record(z.unknown()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const CircuitSchema = z.object({
@@ -35,8 +35,8 @@ export const CircuitSchema = z.object({
   qubits: z.array(QubitSchema).min(1).max(64),
   classicalBits: z.array(ClassicalBitSchema),
   operations: z.array(OperationSchema),
-  parameterBindings: z.record(z.number()).optional(),
-  metadata: z.record(z.unknown()).optional(),
+  parameterBindings: z.record(z.string(), z.number()).optional(),
+  metadata: z.record(z.string(), z.unknown()).optional(),
 });
 
 export type Parameter = z.infer<typeof ParameterSchema>;

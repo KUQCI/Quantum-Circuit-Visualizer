@@ -228,9 +228,20 @@ export function ComposerResizableWorkspace({
     else panel.expand();
   }, [showInspector, layoutResetKey]);
 
+  // The inspector is empty without a selection: open it when a gate is
+  // selected and close it again on deselect, unless the user opened it
+  // themselves from View → Inspector panel.
+  const inspectorAutoOpened = useRef(false);
   useEffect(() => {
-    if (selectedOperationId && !showInspector) {
-      useEditorUiStore.getState().setShowInspector(true);
+    const { showInspector: open, setShowInspector } = useEditorUiStore.getState();
+    if (selectedOperationId && !open) {
+      inspectorAutoOpened.current = true;
+      setShowInspector(true);
+    } else if (!selectedOperationId && open && inspectorAutoOpened.current) {
+      inspectorAutoOpened.current = false;
+      setShowInspector(false);
+    } else if (!open) {
+      inspectorAutoOpened.current = false;
     }
   }, [selectedOperationId, showInspector]);
 

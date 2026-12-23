@@ -281,3 +281,33 @@ describe("Q-sphere coordinate mapping (Qiskit algorithm)", () => {
     expect(p11?.probability).toBeCloseTo(0.5);
   });
 });
+
+import { blochArrow, stateToScene } from "@/lib/sphere-geometry";
+
+describe("Sphere geometry (Bloch arrow)", () => {
+  it("puts |0⟩ at the top of the scene and |1⟩ at the bottom", () => {
+    expect(stateToScene({ x: 0, y: 0, z: 1 })).toEqual([0, 1, -0]);
+    expect(stateToScene({ x: 0, y: 0, z: -1 })).toEqual([0, -1, -0]);
+  });
+
+  it("keeps x on x and maps y to -z (right-handed)", () => {
+    expect(stateToScene({ x: 1, y: 0, z: 0 })).toEqual([1, 0, -0]);
+    expect(stateToScene({ x: 0, y: 1, z: 0 })).toEqual([0, 0, -1]);
+  });
+
+  it("builds an arrow pointing along the state vector with a head at the tip", () => {
+    const arrow = blochArrow({ x: 0, y: 0, z: 1 })!;
+    expect(arrow.direction[1]).toBeCloseTo(1);
+    expect(arrow.tip[1]).toBeCloseTo(0.95);
+    expect(arrow.shaftEnd[1]).toBeCloseTo(0.95 - arrow.headLength);
+  });
+
+  it("draws no arrow for a zero Bloch vector (maximally mixed qubit)", () => {
+    expect(blochArrow({ x: 0, y: 0, z: 0 })).toBeNull();
+  });
+
+  it("shrinks the head on short vectors so it never passes the origin", () => {
+    const arrow = blochArrow({ x: 0.1, y: 0, z: 0 })!;
+    expect(arrow.headLength).toBeLessThanOrEqual(0.1 * 0.95 * 0.6 + 1e-9);
+  });
+});

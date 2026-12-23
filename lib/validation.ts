@@ -32,7 +32,7 @@ export function validateCircuit(data: unknown): ValidationResult | ValidationErr
     if (err instanceof ZodError) {
       return {
         valid: false,
-        errors: err.errors.map((e) => `${e.path.join(".")}: ${e.message}`),
+        errors: err.issues.map((e) => `${e.path.join(".")}: ${e.message}`),
       };
     }
     return { valid: false, errors: ["Unknown validation error"] };

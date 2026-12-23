@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Html, Line, Sphere } from "@react-three/drei";
-import type { Group } from "three";
+import { Quaternion, Vector3, type Group } from "three";
 import type { BlochVector } from "@/lib/quantum-state";
 import { useThemeStore } from "@/store/theme-store";
+import { blochArrow } from "@/lib/sphere-geometry";
 
 const FOV = 40;
 const CELL_W = 2.6;
@@ -27,11 +28,6 @@ function useVizColors() {
     }),
     [theme]
   );
-}
-
-/** Bloch (x, y, z) to three.js: Bloch z points up, Bloch y points away. */
-function toScene(v: BlochVector): [number, number, number] {
-  return [v.x, v.z, -v.y];
 }
 
 function Equator({ color }: { color: string }) {
@@ -82,13 +78,17 @@ function SphereCell({
     group.current.rotation.x = spin.current.pitch;
   });
 
-  const tip = toScene(vector);
-  const length = Math.hypot(vector.x, vector.y, vector.z);
-  const linePoints = useMemo(
-    (): [number, number, number][] => [[0, 0, 0], tip],
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+  const arrow = useMemo(
+    () => blochArrow({ x: vector.x, y: vector.y, z: vector.z }),
     [vector.x, vector.y, vector.z]
   );
+  const headRotation = useMemo(() => {
+    if (!arrow) return new Quaternion();
+    return new Quaternion().setFromUnitVectors(
+      new Vector3(0, 1, 0),
+      new Vector3(...arrow.direction)
+    );
+  }, [arrow]);
 
   return (
     <group position={position}>
@@ -132,13 +132,19 @@ function SphereCell({
         />
         <PoleLabel y={1.3} text="|0⟩" />
         <PoleLabel y={-1.3} text="|1⟩" />
-        {length > 0.02 && (
-          <Line points={linePoints} color={colors.accent} lineWidth={2.5} />
+        {arrow && (
+          <>
+            <Line
+              points={[[0, 0, 0], arrow.shaftEnd]}
+              color={colors.accent}
+              lineWidth={2.5}
+            />
+            <mesh position={arrow.headCenter} quaternion={headRotation}>
+              <coneGeometry args={[0.09, arrow.headLength, 24]} />
+              <meshBasicMaterial color={colors.accent} />
+            </mesh>
+          </>
         )}
-        <mesh position={tip}>
-          <sphereGeometry args={[0.08, 16, 16]} />
-          <meshBasicMaterial color={colors.accent} />
-        </mesh>
       </group>
       <Html position={[0, -1.7, 0]} center style={{ pointerEvents: "none" }}>
         <span

@@ -2,7 +2,6 @@
 
 import { Suspense, useState } from "react";
 import { ComposerToolbar } from "@/components/layout/composer-toolbar";
-import { ComposerFooter } from "@/components/layout/composer-footer";
 import { EditorBootstrap } from "@/components/layout/editor-bootstrap";
 import { ComposerValidationBanner } from "@/components/layout/composer-validation-banner";
 import {
@@ -46,7 +45,6 @@ export function ComposerEditorLayout() {
       </FeatureErrorBoundary>
 
       <ComposerStatusBar />
-      <ComposerFooter />
       <BuildTour />
     </div>
   );

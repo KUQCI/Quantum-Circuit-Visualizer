@@ -15,6 +15,8 @@ import { useCircuitStore } from "@/store/circuit-store";
 import { useExecutionStore } from "@/store/execution-store";
 import { useEditorUiStore } from "@/store/editor-ui-store";
 import { getBackend } from "@/lib/backends";
+import { buildIbmComposerPayload } from "@/lib/ibm-composer";
+import { showAppToast } from "@/lib/app-toast";
 import { NOISE_PRESETS, type NoiseModel } from "@/lib/noise-model";
 import { MeasurementHistogram } from "@/components/visualizations/measurement-histogram";
 import { cn } from "@/lib/utils";
@@ -77,6 +79,27 @@ export function RunCircuitDialog({ open, onOpenChange }: RunCircuitDialogProps) 
     ? [...lastResult.histogram].sort((a, b) => b.count - a.count).slice(0, 4)
     : [];
 
+  const handleOpenIbmComposer = async () => {
+    const payload = buildIbmComposerPayload(circuit);
+    if (!payload.ok) {
+      showAppToast(`Could not prepare OpenQASM: ${payload.error}`);
+      return;
+    }
+    let copied = false;
+    try {
+      await navigator.clipboard.writeText(payload.qasm);
+      copied = true;
+    } catch {
+      /* clipboard unavailable (permissions / insecure context) */
+    }
+    window.open(payload.url, "_blank", "noopener,noreferrer");
+    showAppToast(
+      copied
+        ? "OpenQASM copied. Paste it into IBM Composer's import option."
+        : "Opened IBM Composer. Copy OpenQASM from the Code panel to import it."
+    );
+  };
+
   const handleRun = async () => {
     if (backendId !== "local-sampler") setBackendId("local-sampler");
     setShots(parseInt(localShots, 10) || sampler.defaultShots);
@@ -135,6 +158,12 @@ export function RunCircuitDialog({ open, onOpenChange }: RunCircuitDialogProps) 
               <p>
                 Real IBM hardware runs on IBM Quantum Platform. Export your
                 circuit as Qiskit Runtime code and run it with your IBM account.
+              </p>
+              <p className="mt-2 text-xs">
+                To try it in IBM&apos;s own Composer, use{" "}
+                <strong>Open in IBM Composer</strong>: your circuit is copied as
+                OpenQASM, then paste it into Composer&apos;s import option. Nothing
+                is sent to IBM from this site.
               </p>
               <Link
                 href="/docs/api"
@@ -296,9 +325,15 @@ export function RunCircuitDialog({ open, onOpenChange }: RunCircuitDialogProps) 
             Close
           </Button>
           {isIbm ? (
-            <Button asChild size="sm">
-              <Link href="/export">Export for IBM</Link>
-            </Button>
+            <>
+              <Button asChild variant="ghost" size="sm">
+                <Link href="/export">Export for IBM</Link>
+              </Button>
+              <Button size="sm" onClick={handleOpenIbmComposer}>
+                <ExternalLink className="h-4 w-4" aria-hidden />
+                Open in IBM Composer
+              </Button>
+            </>
           ) : (
             <Button size="sm" onClick={handleRun} disabled={isRunning}>
               {isRunning ? (

@@ -10,9 +10,9 @@
 /* ── Dark theme (default) ── */
 :root,
 [data-theme="dark"] {
-  --color-ink: #0a0b0d;
-  --color-surface: #131417;
-  --color-surface-2: #1a1c20;
+  --color-ink: #060a12;
+  --color-surface: #080e18;
+  --color-surface-2: #0a1422;
   --color-blue-qci: #2f80ed;
   --color-cyan-quantum: #7dd3fc;
   --color-gold-duck: #f6c453;
@@ -22,41 +22,41 @@
   --color-entrance-overlay-text: rgba(255, 255, 255, 0.9);
   --color-entrance-overlay-border: rgba(255, 255, 255, 0.3);
   --color-entrance-overlay-hover: rgba(255, 255, 255, 0.1);
-  --color-art-bg-start: #131417;
-  --color-art-bg-mid: #101114;
-  --color-art-bg-end: #0a0b0d;
+  --color-art-bg-start: #08101c;
+  --color-art-bg-mid: #0a1424;
+  --color-art-bg-end: #060a12;
   --color-tour-backdrop: rgba(0, 0, 0, 0.65);
-  --color-academy-hero-start: #131417;
-  --color-academy-hero-end: #131417;
+  --color-academy-hero-start: #080e18;
+  --color-academy-hero-end: #080e18;
   --color-academy-hero-glow: transparent;
 
-  --color-background: #0d0e10;
-  --color-foreground: #e6e8eb;
-  --color-card: #131417;
-  --color-card-foreground: #e6e8eb;
-  --color-canvas: #08090a;
-  --color-primary: #f6c453;
-  --color-primary-foreground: #0d0e10;
-  --color-secondary: rgba(230, 232, 235, 0.07);
-  --color-secondary-foreground: #e6e8eb;
-  --color-muted: #1a1c20;
-  --color-muted-foreground: #9ba1aa;
-  --color-accent: rgba(230, 232, 235, 0.07);
-  --color-accent-foreground: #7dd3fc;
-  --color-border: rgba(230, 232, 235, 0.09);
-  --color-border-strong: rgba(230, 232, 235, 0.17);
-  --color-input: #1a1c20;
-  --color-input-border: rgba(230, 232, 235, 0.14);
-  --color-ring: #2f80ed;
+  --color-background: #060a12;
+  --color-foreground: #e2e8f0;
+  --color-card: #0b1220;
+  --color-card-foreground: #e2e8f0;
+  --color-canvas: #040810;
+  --color-primary: #0f62fe;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: rgba(69, 137, 255, 0.12);
+  --color-secondary-foreground: #a6c8ff;
+  --color-muted: #0a1422;
+  --color-muted-foreground: #9fb6d3;
+  --color-accent: rgba(69, 137, 255, 0.14);
+  --color-accent-foreground: #78a9ff;
+  --color-border: rgba(120, 169, 255, 0.16);
+  --color-border-strong: rgba(120, 169, 255, 0.26);
+  --color-input: #0c1524;
+  --color-input-border: rgba(120, 169, 255, 0.24);
+  --color-ring: #4589ff;
   --color-destructive: #f87171;
   --color-destructive-foreground: #1a0505;
-  --color-viz-accent: #7dd3fc;
-  --color-toolbar: #131417;
-  --color-brand: #7dd3fc;
-  --color-brand-subtle: rgba(125, 211, 252, 0.1);
-  --color-brand-hover: rgba(125, 211, 252, 0.08);
-  --color-brand-border: rgba(125, 211, 252, 0.35);
-  --color-glass: rgba(13, 14, 16, 0.94);
+  --color-viz-accent: #33b1ff;
+  --color-toolbar: #080e18;
+  --color-brand: #78a9ff;
+  --color-brand-subtle: rgba(69, 137, 255, 0.14);
+  --color-brand-hover: rgba(69, 137, 255, 0.1);
+  --color-brand-border: rgba(120, 169, 255, 0.4);
+  --color-glass: rgba(6, 10, 18, 0.94);
   --color-success: #4ade80;
   --color-success-subtle: rgba(74, 222, 128, 0.12);
   --color-success-foreground: #86efac;
@@ -66,7 +66,7 @@
   --color-warning-subtle: rgba(246, 196, 83, 0.12);
   --color-gate-h: #f6c453;
   --color-gate-h-fg: #0a1020;
-  --color-gate-pauli: #7dd3fc;
+  --color-gate-pauli: #78a9ff;
   --color-gate-pauli-fg: #05131f;
   --color-gate-phase: #2f80ed;
   --color-gate-phase-fg: #f3f9ff;
@@ -76,15 +76,15 @@
   --color-gate-two-fg: #042420;
   --color-gate-three: #6366f1;
   --color-gate-three-fg: #f2f4ff;
-  --color-gate-measure: #262a30;
-  --color-gate-measure-fg: #e6e8eb;
-  --color-gate-nonunitary: #262a30;
-  --color-gate-barrier: #30353c;
-  --color-gate-modifier: #30353c;
-  --color-wire: rgba(125, 211, 252, 0.34);
+  --color-gate-measure: #16243c;
+  --color-gate-measure-fg: #dbeafe;
+  --color-gate-nonunitary: #16243c;
+  --color-gate-barrier: #24344f;
+  --color-gate-modifier: #24344f;
+  --color-wire: rgba(120, 169, 255, 0.36);
   --color-wire-classical: rgba(148, 163, 184, 0.5);
   --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-nav: 0 1px 0 rgba(230, 232, 235, 0.05);
+  --shadow-nav: 0 1px 0 rgba(120, 169, 255, 0.07);
   --shadow-blue-glow: none;
   --app-header-height: 3.5rem;
   --color-gate-label: #161616;
@@ -616,7 +616,7 @@ html:not([data-theme="light"]) .quanta-gate {
   left: 0;
   width: 0;
   height: 2px;
-  background: var(--color-gold-duck);
+  background: var(--color-brand);
   transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .kuqci-nav-link:hover::after,
@@ -1919,16 +1919,7 @@ button:disabled,
 }
 
 @media (hover: hover) and (pointer: fine) {
-  html {
-    cursor: url("./cursors/duck-default.png") 6 3, auto;
-    cursor:
-      image-set(
-        url("./cursors/duck-default.png") 1x,
-        url("./cursors/duck-default@2x.png") 2x
-      )
-      6 3, auto;
-  }
-
+  /* Standard system cursors (the duck cursors were retired). */
   a[href]:not([aria-disabled="true"]),
   button:not(:disabled):not([aria-disabled="true"]),
   [role="button"]:not([aria-disabled="true"]),
@@ -1939,48 +1930,24 @@ button:disabled,
   label[for],
   select:not(:disabled):not([aria-disabled="true"]),
   .cursor-pointer:not(:disabled):not([aria-disabled="true"]) {
-    cursor: url("./cursors/duck-pointer.png") 4 2, pointer;
-    cursor:
-      image-set(
-        url("./cursors/duck-pointer.png") 1x,
-        url("./cursors/duck-pointer@2x.png") 2x
-      )
-      4 2, pointer;
+    cursor: pointer;
   }
 
   [draggable="true"]:not(:disabled):not([aria-disabled="true"]),
   .cursor-grab:not(:disabled):not([aria-disabled="true"]) {
-    cursor: url("./cursors/duck-grab.png") 16 16, grab;
-    cursor:
-      image-set(
-        url("./cursors/duck-grab.png") 1x,
-        url("./cursors/duck-grab@2x.png") 2x
-      )
-      16 16, grab;
+    cursor: grab;
   }
 
   .cursor-grabbing:not(:disabled):not([aria-disabled="true"]),
   .cursor-grab:active:not(:disabled):not([aria-disabled="true"]),
   [draggable="true"]:active:not(:disabled):not([aria-disabled="true"]) {
-    cursor: url("./cursors/duck-grabbing.png") 16 16, grabbing;
-    cursor:
-      image-set(
-        url("./cursors/duck-grabbing.png") 1x,
-        url("./cursors/duck-grabbing@2x.png") 2x
-      )
-      16 16, grabbing;
+    cursor: grabbing;
   }
 
   [aria-busy="true"]:not(:disabled):not([aria-disabled="true"]),
   .cursor-wait:not(:disabled):not([aria-disabled="true"]),
   .cursor-progress:not(:disabled):not([aria-disabled="true"]) {
-    cursor: url("./cursors/duck-progress.png") 16 16, progress;
-    cursor:
-      image-set(
-        url("./cursors/duck-progress.png") 1x,
-        url("./cursors/duck-progress@2x.png") 2x
-      )
-      16 16, progress;
+    cursor: progress;
   }
 
   :disabled,
