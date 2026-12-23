@@ -33,15 +33,15 @@ type Phase = "init" | "poster" | "playing" | "fading" | "done";
 
 /**
  * One-time Quanta door-opening entrance shown on the homepage per browser
- * session. The poster stays visible until a real video frame is ready (the
+ * session. It plays over the page without blocking it (no scroll lock, no
+ * focus trap, clicks pass through) so navigation is available immediately.
+ * The poster stays visible until a real video frame is ready (the
  * clip starts on a black frame), and the whole layer fades out just before
  * the clip ends because the source has no alpha channel.
  */
 export function QuantaEntrance() {
   const [phase, setPhase] = useState<Phase>("init");
   const videoRef = useRef<HTMLVideoElement>(null);
-  const skipRef = useRef<HTMLButtonElement>(null);
-  const previousFocus = useRef<Element | null>(null);
   const fadeTimeout = useRef<number | null>(null);
   const fadeStarted = useRef(false);
 
@@ -73,11 +73,8 @@ export function QuantaEntrance() {
 
   useEffect(() => {
     if (!active) return;
-    previousFocus.current = document.activeElement;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    skipRef.current?.focus();
-
+    // Non-blocking: the page underneath stays scrollable and clickable the
+    // whole time; the animation only plays on top of it.
     const video = videoRef.current;
     const bail = window.setTimeout(finish, MAX_WAIT_MS);
     if (!video) return () => window.clearTimeout(bail);
@@ -106,19 +103,12 @@ export function QuantaEntrance() {
         window.clearTimeout(fadeTimeout.current);
         fadeTimeout.current = null;
       }
-      document.body.style.overflow = previousOverflow;
       video.removeEventListener("playing", onPlaying);
       video.removeEventListener("timeupdate", onTime);
       video.removeEventListener("ended", finish);
       video.removeEventListener("error", finish);
     };
   }, [active, finish]);
-
-  useEffect(() => {
-    if (phase !== "done" || !fadeStarted.current) return;
-    const prev = previousFocus.current;
-    if (prev instanceof HTMLElement && document.contains(prev)) prev.focus();
-  }, [phase]);
 
   useEffect(() => {
     if (!active) return;
@@ -133,12 +123,9 @@ export function QuantaEntrance() {
 
   return (
     <div
-      role="dialog"
-      aria-modal="true"
-      aria-label="Quanta welcomes you to the Quantum Circuit Visualizer"
       data-testid="quanta-entrance"
       data-phase={phase}
-      className="fixed inset-0 z-[100] flex items-center justify-center"
+      className="pointer-events-none fixed inset-0 z-[100] flex items-center justify-center"
       style={{
         opacity: phase === "fading" ? 0 : 1,
         transition: `opacity ${FADE_MS}ms ease-out`,
@@ -163,10 +150,9 @@ export function QuantaEntrance() {
         className="absolute inset-0 h-full w-full object-cover mix-blend-screen"
       />
       <button
-        ref={skipRef}
         type="button"
         onClick={finish}
-        className="quanta-entrance-skip absolute bottom-6 right-6 rounded-md border px-3 py-1.5 font-mono text-xs uppercase tracking-wider backdrop-blur transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]"
+        className="quanta-entrance-skip pointer-events-auto absolute bottom-6 right-6 rounded-md border px-3 py-1.5 font-mono text-xs uppercase tracking-wider backdrop-blur transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-brand)]"
       >
         Skip intro
       </button>
