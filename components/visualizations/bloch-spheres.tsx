@@ -31,6 +31,8 @@ interface BlochSpheresProps {
   numQubits: number;
   error?: string | null;
   showHint?: boolean;
+  /** Label the ±X and ±Y states (|+⟩, |−⟩, |+i⟩, |−i⟩) on every sphere. */
+  detailed?: boolean;
 }
 
 export function BlochSpheres({
@@ -38,6 +40,7 @@ export function BlochSpheres({
   numQubits,
   error,
   showHint = true,
+  detailed,
 }: BlochSpheresProps) {
   if (error) {
     return (
@@ -58,7 +61,7 @@ export function BlochSpheres({
   return (
     <div className="flex h-full w-full min-h-0 flex-col">
       <div className="relative min-h-0 flex-1">
-        <BlochSpheres3D vectors={vectors} />
+        <BlochSpheres3D vectors={vectors} detailed={detailed} />
       </div>
       {showHint && numQubits > 1 && (
         <p className="mt-1 shrink-0 px-2 text-center text-[11px] text-[var(--color-muted-foreground)]">

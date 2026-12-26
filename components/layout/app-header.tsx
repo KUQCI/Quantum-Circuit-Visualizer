@@ -42,6 +42,7 @@ import {
   Bird,
   MessageCircle,
   Users,
+  Globe,
 } from "lucide-react";
 
 const primaryNav = [
@@ -53,6 +54,7 @@ const primaryNav = [
 ] as const;
 
 const secondaryNav = [
+  { href: "/bloch", label: "Bloch sphere", icon: Globe },
   { href: "/progress", label: "Progress", icon: BarChart3 },
   { href: "/classroom", label: "Classroom", icon: Users },
   { href: "/achievements", label: "Achievements", icon: Award },

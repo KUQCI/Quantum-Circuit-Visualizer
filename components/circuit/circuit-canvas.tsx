@@ -739,6 +739,9 @@ export function CircuitCanvas({
     pasteOperation,
     alignOperationsLeft,
     addQubit,
+    addClassicalBit,
+    removeQubit,
+    removeClassicalBit,
     undo,
     redo,
     canUndo,
@@ -1522,18 +1525,6 @@ export function CircuitCanvas({
               variant="ghost"
               size="sm"
               className="h-8 shrink-0 gap-1 px-2 text-xs sm:h-7"
-              onClick={addQubit}
-              aria-label="Add qubit"
-            >
-              <Plus className="h-3 w-3" />
-              <span className={cn("hidden", inspectMode ? "@md:inline" : "@xs:inline")}>
-                Qubit
-              </span>
-            </Button>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-8 shrink-0 gap-1 px-2 text-xs sm:h-7"
               onClick={() => setRegistersOpen(true)}
               title="Manage registers"
               aria-label="Manage registers"
@@ -1894,6 +1885,64 @@ export function CircuitCanvas({
                 </div>
               )}
           </div>
+          {!readOnly && !inspectMode && variant !== "learning" && (
+            <div
+              className="flex flex-wrap items-center gap-1.5 pt-2"
+              style={{ marginLeft: WIRE_LABEL_WIDTH }}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => e.stopPropagation()}
+              data-testid="canvas-add-wires"
+            >
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-7 gap-1 px-2 text-xs"
+                onClick={addQubit}
+                title="Add a qubit wire"
+              >
+                <Plus className="h-3 w-3" aria-hidden />
+                Add qubit
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-7 gap-1 px-2 text-xs"
+                onClick={addClassicalBit}
+                title="Add a classical bit wire"
+              >
+                <Plus className="h-3 w-3" aria-hidden />
+                Add classical bit
+              </Button>
+              {circuit.qubits.length > 1 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-7 px-2 text-xs text-[var(--color-muted-foreground)]"
+                  onClick={() =>
+                    removeQubit(circuit.qubits[circuit.qubits.length - 1].id)
+                  }
+                  title="Remove the last qubit (and gates on it)"
+                >
+                  Remove last qubit
+                </Button>
+              )}
+              {circuit.classicalBits.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-7 px-2 text-xs text-[var(--color-muted-foreground)]"
+                  onClick={() =>
+                    removeClassicalBit(
+                      circuit.classicalBits[circuit.classicalBits.length - 1].id
+                    )
+                  }
+                  title="Remove the last classical bit"
+                >
+                  Remove last bit
+                </Button>
+              )}
+            </div>
+          )}
           {circuit.operations.length === 0 &&
             !(
               variant === "learning" &&
