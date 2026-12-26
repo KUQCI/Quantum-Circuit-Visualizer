@@ -267,16 +267,6 @@ body {
   box-shadow: var(--shadow-nav);
 }
 
-.quanta-entrance-skip {
-  border-color: var(--color-entrance-overlay-border);
-  background: var(--color-entrance-overlay);
-  color: var(--color-entrance-overlay-text);
-}
-
-.quanta-entrance-skip:hover {
-  background: var(--color-entrance-overlay-hover);
-}
-
 html[data-theme="light"] .glass-nav-compact {
   background: color-mix(in srgb, var(--color-toolbar) 92%, transparent);
 }

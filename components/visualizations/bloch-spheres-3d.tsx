@@ -42,9 +42,21 @@ function Equator({ color }: { color: string }) {
   return <Line points={pts} color={color} lineWidth={1} />;
 }
 
-function PoleLabel({ y, text }: { y: number; text: string }) {
+function PoleLabel({
+  y = 0,
+  position,
+  text,
+}: {
+  y?: number;
+  position?: [number, number, number];
+  text: string;
+}) {
   return (
-    <Html position={[0, y, 0]} center style={{ pointerEvents: "none" }}>
+    <Html
+      position={position ?? [0, y, 0]}
+      center
+      style={{ pointerEvents: "none" }}
+    >
       <span
         style={{
           fontSize: 11,
@@ -64,9 +76,11 @@ function SphereCell({
   position,
   spin,
   colors,
+  detailed,
 }: {
   vector: BlochVector;
   label: string;
+  detailed: boolean;
   position: [number, number, number];
   spin: React.MutableRefObject<Spin>;
   colors: ReturnType<typeof useVizColors>;
@@ -132,6 +146,15 @@ function SphereCell({
         />
         <PoleLabel y={1.3} text="|0⟩" />
         <PoleLabel y={-1.3} text="|1⟩" />
+        {detailed && (
+          <>
+            {/* Bloch +x/-x are scene +x/-x; Bloch +y/-y are scene -z/+z. */}
+            <PoleLabel position={[1.32, 0, 0]} text="|+⟩" />
+            <PoleLabel position={[-1.32, 0, 0]} text="|−⟩" />
+            <PoleLabel position={[0, 0, -1.32]} text="|+i⟩" />
+            <PoleLabel position={[0, 0, 1.32]} text="|−i⟩" />
+          </>
+        )}
         {arrow && (
           <>
             <Line
@@ -171,9 +194,11 @@ function layout(count: number) {
 function Scene({
   vectors,
   spin,
+  detailed,
 }: {
   vectors: BlochVector[];
   spin: React.MutableRefObject<Spin>;
+  detailed: boolean;
 }) {
   const colors = useVizColors();
   const camera = useThree((s) => s.camera);
@@ -212,6 +237,7 @@ function Scene({
             position={[x, y + 0.18, 0]}
             spin={spin}
             colors={colors}
+            detailed={detailed}
           />
         );
       })}
@@ -219,7 +245,15 @@ function Scene({
   );
 }
 
-export function BlochSpheres3D({ vectors }: { vectors: BlochVector[] }) {
+export function BlochSpheres3D({
+  vectors,
+  detailed,
+}: {
+  vectors: BlochVector[];
+  /** Label the ±X (|+⟩, |−⟩) and ±Y (|+i⟩, |−i⟩) states too. Defaults on for a single qubit. */
+  detailed?: boolean;
+}) {
+  const showDetail = detailed ?? vectors.length === 1;
   const spin = useRef<Spin>({ yaw: 0.5, pitch: 0.35, dragging: false });
   const last = useRef<{ x: number; y: number } | null>(null);
 
@@ -254,7 +288,7 @@ export function BlochSpheres3D({ vectors }: { vectors: BlochVector[] }) {
         style={{ width: "100%", height: "100%", background: "transparent" }}
         gl={{ antialias: true, alpha: true }}
       >
-        <Scene vectors={vectors} spin={spin} />
+        <Scene vectors={vectors} spin={spin} detailed={showDetail} />
       </Canvas>
     </div>
   );

@@ -11,7 +11,6 @@ import {
   QCI_VISUALIZER_REPO,
 } from "@/components/navigation/ExternalAnchor";
 import { QuantaImage } from "@/components/mascot/QuantaImage";
-import { QuantaEntrance } from "@/components/mascot/QuantaEntrance";
 import { Reveal } from "@/components/motion/Reveal";
 import { LESSONS } from "@/lib/learning/lessons";
 import { MODULE_LABELS, MODULE_ORDER } from "@/lib/learning/progress";
@@ -109,7 +108,6 @@ export default function HomePage() {
 
   return (
     <div className="page-container max-w-5xl pb-4">
-      <QuantaEntrance />
 
       {/* Hero */}
       <Reveal variant="fade" className="mb-10">

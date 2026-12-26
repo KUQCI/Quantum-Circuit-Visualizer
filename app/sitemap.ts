@@ -18,6 +18,7 @@ const STATIC_ROUTES = [
   "/export",
   "/import",
   "/challenges",
+  "/bloch",
   "/challenges/sandbox",
   "/docs",
   "/docs/api",
